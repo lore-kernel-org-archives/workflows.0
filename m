@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958001;
-	b=In22BDpBZSe4kM0ET2pq+xQkpoJlj4MxWdiaOJehkxPPFhwdAAPsekdy9KuRHvr4h92I
-	 eGuCP8Rtoy6nYS3lnnjAJ6XorDMu4fsK1Hh1TQlgFxaj7fIbY26YK9CXx0DFp2gOBMsy5
-	 uimJ/axGtDEDboWthqQgMdG2fvi8YsnSWFaFqaVaSMaaVl3yJOSHds6Zbo6zjauAYrPAK
-	 jmwzqKDkLx8wsFpDcJpuvqd2fzvy3zB5Ha53Wn+Nq2FSLCwwUivOs6sUDIoy/269lpB7G
-	 V9zl6ENXdmMQKIWw17QjxWVwcJTPTWz8fu+2C+/xnYdbPbNJbCxCoatQ0xZEclubjGw==
+	t=1795959099;
+	b=jhXOMw8qm/h17J85dKEHMXQeEm479Gko/ixaWP85JQtIkq7H4+FORekxI94C3GcgVk69
+	 dAbEd8dDhGSRUE6WnOXWGLK9jh2gCrXMyrjwFi37YFYodkqzO1oQr+dvb5cJnZ0dfSaVC
+	 sz82AFUn2r5ifyzgd/0dhe+mzsVoPJZsPpExzQlKXRFuxiLc78Tr9PjsdiH+N2QiYjmD0
+	 FrF1U03pahUN8bFpmuAfgpnYHNIZNBQxZR4V8+tbqU10cEtN5VlACQ+6cQhBlvbt9a14P
+	 OpWg1/RJJhy5d80sngcH8vmUxvoYqYo5lpjsZMwiT3AUWIwDOneb9s5rZoap2beLpsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959099;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oyeeDkqJKxt5Wa9N7cXp6NaUb/I+z1pIB8t/ORtBFRQ=;
-	b=EdWeHqj2gj0QhEp6yR0hw3uVAiHoeZDMVwnAlUPUXdh3QgN3P2QRd/RtdkpmrCQfQjWy
-	 9NjDGS8HV3jp2VU7S/2POuTYRz8L27uTKg9PEtrtVuCQgrF2J6KbPRFqvnmV9gyi2g9/8
-	 XD/6U8/gsI0L+OXv+2sq65uSWC1i9N6XS98R5V/ceE9QgpClePwM5xQ0xkGmnl40PYTZO
-	 UVGCs3laeyAjCPP31Ws2A/xEUmXxZgxheA3i+f95guNO+9djCpNv1AGGZRT52dueuMZ7q
-	 +kDpQyYneyddiy8DUjkf9h4cYmjMtZZJcpB7qe5x2pNkXufiONCeSYOnnJqJSFpiYNA==
+	bh=u/rI4pR0jAyoRzQSOI5dy4Z+LG6/8aTj3WFCoLVom4U=;
+	b=uZPY+2Xnc/jdb7u29hovCcO6uO9IbBfX5GNBqLvg+xK2QDkcj9GbXo5+IuJZtEaUlZC+
+	 n832U1qGP+OvhnBuKd4BgvmaMCP0C2eBYus6WP0ZBPzlaDIQCFkAREgBamJaTuf40VgJa
+	 hB/FR66afUDMVA9EmNK5ov2NXteOOdaRBzifKXqFfl8av0ufWXvLcRLUj7WT/dmbz1Hq6
+	 m2Ecs4J8Q8uKVGTvl8rGduV3/dC8UQGYBHTjZMyld1xmtk8UahOFMmuj514wcbLeVdvkp
+	 eXjLoZklLzigpZtmXTxXoBgewg/2D3a+zJCLoOpzP7enWmZc+ES9zwFs5vVXytztQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFnGZNGm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL79L7pM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F35606A31C;
-	Sun, 29 Nov 2026 13:13:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B89606A32D;
+	Sun, 29 Nov 2026 13:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFnGZNGm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C626F1F00896;
-	Sun, 29 Nov 2026 13:13:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL79L7pM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442EF1F000C1;
+	Sun, 29 Nov 2026 13:31:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795958001;
-	bh=oyeeDkqJKxt5Wa9N7cXp6NaUb/I+z1pIB8t/ORtBFRQ=;
+	s=k20260515; t=1795959098;
+	bh=u/rI4pR0jAyoRzQSOI5dy4Z+LG6/8aTj3WFCoLVom4U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MFnGZNGmrw2Km2+siy62weMTloYBXQau8SUIg1lG7mH9WP7lVdidyaRU0FscA05P2
-	 NRhj7YvTG9iHg6Pyz0f7pkmYyNxStJfY1eqyTu5pa19p3RaIRP00aH7M1e1EyDwsI3
-	 gPaV78ULyt8Krf3EmMpDspf5axo8Q4EePUgA/HrT9P+t9amzOzwhQ9Q2gK4qMuH59K
-	 PeLI1rUzXjrPur2ND4Va0GV6JAPSU9WV6YleECIuAwzDDh5M8aEMndCSdm2CTZRZJT
-	 TZ88fzaJ+Q7gR9pr+Us4BCR4Xp8b/mArDN9LhxAMSRyZg0QoTGUFJ6Hu7nfspK1OMD
-	 GunWbSiLgtfGw==
-Date: Sun, 29 Nov 2026 15:13:17 +0200
+	b=lL79L7pMwcoHs5d5ZZJd3977pOObp0I+mgWXls/4rSpukNmOrzIXHACAizPJtTgCa
+	 IZf6tHKl6yFZSBACwGdQDpv5sTl6tFmoHFKxbDUWpjsyIQtu7J0r1Pazkqn+FeAX9p
+	 qrkWD/oBGzPak6cahJwiUr9hFb9bk847MKArXHRBOAHVn/3/64EsmhaAjLtznlLjgM
+	 IhKxRTC2eKnI52k6658zwXIdlk68kcOTpRmJ+cKUk6VbNeqNHGGvbzE0FuuDNrlAR2
+	 Hyr2Gt+f38wxFosQLKicvv/5gCvVurSkDQtwxbD09eFTgXsv+/nh1GAOz+mgBPkgi9
+	 NWc3gKrPA2DGg==
+Date: Sun, 29 Nov 2026 15:31:34 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>, Borislav Petkov <bp@alien8.de>,
+To: Sasha Levin <sashal@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Linus Torvalds <torvalds@linux-foundation.org>,
-	Willy Tarreau <w@1wt.eu>, Mark Brown <broonie@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
 	Geert Uytterhoeven <geert@linux-m68k.org>,
 	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
 	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
@@ -55,19 +57,23 @@ Cc: Sasha Levin <sashal@kernel.org>, Borislav Petkov <bp@alien8.de>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
+	Theodore Ts'o <tytso@mit.edu>,
 	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
  and a cover letter
-Message-ID: <20261129131317.GI774860@unreal>
-References: <20261126171926.2766137-1-sashal@kernel.org>
- <20261126171926.2766137-2-sashal@kernel.org>
- <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
- <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local>
- <awjopqoCJqwChwnF@laps>
+Message-ID: <20261129133134.GJ774860@unreal>
+References: <awjopqoCJqwChwnF@laps>
  <awlCy3vDs0fKx1ku@gremlin>
+ <awlNYsu1y8EhYgor@1wt.eu>
+ <33c6cf3a-6b18-4e09-bd5c-68ed2c34de56@kernel.org>
+ <awlR9pQUjodcLjZK@gremlin>
+ <20261127133756.455469-1-sashal@kernel.org>
+ <awmJ2c87NSDjtSwp@gremlin>
+ <20261127143124.1039470-1-sashal@kernel.org>
+ <awmU4L01OH9kWEVv@gremlin>
+ <20261127153902.1320179-1-sashal@kernel.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -79,24 +85,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <awlCy3vDs0fKx1ku@gremlin>
+In-Reply-To: <20261127153902.1320179-1-sashal@kernel.org>
 
-On Fri, Nov 27, 2026 at 09:18:34AM +0000, Lorenzo Stoakes (ARM) wrote:
-> +cc Laurent who is probably interested in this and AI policy stuff in general.
+On Fri, Nov 27, 2026 at 10:39:02AM -0500, Sasha Levin wrote:
+> On Fri, Nov 27, 2026 at 02:51:35PM +0000, Lorenzo Stoakes (ARM) wrote:
+> >On Fri, Nov 27, 2026 at 09:31:24AM -0500, Sasha Levin wrote:
 
 <...>
 
-> P.S. I see you have cc'd (what I assume are) a list of interested parties/those
-> who contributed AI-related documentation, as a member of both of those cohorts,
-> could I ask to be included going forwards please? :)
+> >Where was this floated? I didn't hear anything about it? Was it another
+> >decision made by a cabal behind closed doors? :)
+> 
+> Hallway track during LPC mostly :) There's no "decision" here. Folks were
+> raising both concerns: "the changelogs are too long, they suck for humans" and
+> "the changelogs are too short, we don't get enough information / the AI fakes
+> stuff".
 
-Just subscribe to workflows@vger.kernel.org. It's all about AI these days.
+People are not complaining that "the changelogs are too short". They are
+complaining that AI follows problematic guidelines and hides information to
+trick maintainers into merging patches.
 
 Thanks
-
-> 
-> I suspect Laurent might want to be too?
-> 
-> --
-> Cheers, Lorenzo
-> 
