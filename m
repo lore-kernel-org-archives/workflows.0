@@ -1,50 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960240;
-	b=gXsXFP3HQSuAFPb0NuKcJr/822tqq5+bwn36z45MPk3kVY6KHGFgWB08SbE2+IfHxExE
-	 sicPC9H0+6VrrCm436Pgv+cCPqNn02+iT+oiPOhUq5W8b4ERYrXB14MWwJVh0yxJm52KL
-	 hfaXOvdNkXiYNfbmPi2i8n1JlBeMu+F2v1ea1T5A736TbZZVpZXNiim8qVokHb6VghdAW
-	 CJbQbFfEoWO9WcUd2aF9k4A6ZalBzjKLTPP3uBwP6S7TFNgqiIKM2oqRiXBFHiJKmlZlA
-	 uwLCf9/0wclxT/0yrYL3pqPT0l2eDrj8ryp2Kpj4Ara+7EKuADr6PzAfKAlW/x9BuKA==
+	t=1795960833;
+	b=w1mGdbzxkvJ/STOkF5OPlrzH6pQs+SpGJv6EzlhmajbQeUTVLRp/epAdnWaN5Cflgq5M
+	 M95DW1VIevWNes2v9QopvLDDP+mlDT3vY8uGvKq9QhhUgLUrBGO1WwdAPi208FD4pQQiF
+	 lYZJiD2Dk434emM1B/8UnYLxKIV/4JF1SiJpbEepQyTbnffuc8mxbQjpWC685Pj2Lw/8u
+	 150fWhOBCO3ECLL/hLWngf3ejksJ2f4Jjk3UsfmpwAF73hohdOya0aQwYwRNlNpAasYfj
+	 8UAB8GPQ2D7JpVdpf+jRlyjob2W3ZEUwgAv2TMHSN8pkofjivajmLZXHtdHOnk3guyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960833;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rcXWNnWWMspGFJX/JdSdJwMaxnnf8u3nk2SdAFdhRHA=;
-	b=eFQLRhTFbqOyuCAV3UYAz7naqpkuB1aGAHo7m/0vqu7t6PiMRbZ1rNCBLkT6RUaUboKx
-	 gbV82FXyd9nLMgojyt+xwCJxOciJClIW7bHp0R61MNpXEVZ7u5J/BhlYVwHrEY86kqheg
-	 MGLEP2NXiJfvbroJsgVrGVyAJlqcOySW2RTlaeqWZVlMt0R7p9iB25VE4FkQGbgyNT1X+
-	 limILswMxyMsjIZ4MarKIWFKIb+EQKZWbdXPUCcm4hO5dohu8UEuaMBTjmsNr7Qkb3SVN
-	 qcDeTTNed3B1kMq8oTXwWttCFRRacaDR3C4FPB6R0w3dBLkc1OuX948YISBukQj7SPQ==
+	bh=oyZlv6ry4qrocg7MbbS7M9lC4M5s5yvKXGUjkAOxnkw=;
+	b=mRApg5/6e/Hr7Lo085978v5aMMAhic4O5MxMXv8CoCOjBVA9e6RWmgoBWBJ9VxbfrQnU
+	 K7TmbMhQz8e2nq6wlklgxLoSZuuT12D5aakMl3wJUrJH/V+B/lR0GwSdi8So790jPGgBz
+	 kRvMl9cNxBf4V28dQpiesYhWlv8/gr1WTavqOK1+TPwpGqGmupXErPW2NpGd1wSHVAP7a
+	 poxWB5lVPCFzygrhFiR48xwJxewskCHjz7q511e+Y4V2qnuSB4qtSsnLsGk3CHrtoCqSs
+	 gj49z1VfrXnmi5U6BYuDK7UAjo1tkzi2KxMwkV1i0cKYzDTLrKtdh4GuDq+NP2IU3AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mKw90/Ge";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YD1pKCxD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1A5606A327;
-	Sun, 29 Nov 2026 13:50:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0D7606A323;
+	Sun, 29 Nov 2026 14:00:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKw90/Ge
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6E2F1F00897;
-	Sun, 29 Nov 2026 13:50:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YD1pKCxD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE691F000C1;
+	Sun, 29 Nov 2026 14:00:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795960239;
-	bh=rcXWNnWWMspGFJX/JdSdJwMaxnnf8u3nk2SdAFdhRHA=;
+	s=k20260515; t=1795960833;
+	bh=oyZlv6ry4qrocg7MbbS7M9lC4M5s5yvKXGUjkAOxnkw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mKw90/Gess3FObsHQT4bXAPdBIvGimFpUMVhv+Q4o7VmPbyf0yRfWaY5ecX2R1z1W
-	 sgBELgPROJNYF7PsPHyW5Q4LhN6kzvmeK1DMPpu2lLaz7azEBlHV5+s5AO7V057UTj
-	 Ve4/Jc4Pr1sMKrfHmQUgvWpHM+1bzxTvAkbZ1McsL1iF/2BqT72Q+FnsesiWNR0yAP
-	 6zU08vUMlSQdnhcL+JfflCUn5XBCW22p+3vEujcEn9mQOvLigNgpqiy+xpq2KKfPv8
-	 Re/+xwDuzkXqqVA4FG9W81M6WmGa+clODBilyD0JMQf27mgAR4uib9LyzuAk7EVln3
-	 zqIdoZ99EMpKg==
-Date: Sun, 29 Nov 2026 15:50:36 +0200
+	b=YD1pKCxDKlc2e9Rd0KhCf7cvoN7EWcV8lr1vYriN3tKTMY9hbzDdSt8GzHGVdEcWx
+	 HWNOO5OeO3LdPHesl5wdhnA3gwuNSVSm/iM/6X+mMb/Yhe/OTa1weNf1vie7oJIWIu
+	 op2R+k0Z0cIHJQggV4kLpNqSiWMbp8Bc+gUMZzm+K9wKRsuxWc/xU+OK6RFxMhHu9M
+	 XKc0dAYbJIZSkalsDblr+e+U3dfGQDbv3IuZf3JRqhBx8esrbF3N8fPEuM6+yojdqX
+	 i+ORn207szwCloTFRqMAtBd7CA49zOTByE956k1Bx/kXnTm30ThYXylgg2qzJlGPbG
+	 +De21xLwGSiEw==
+Date: Sun, 29 Nov 2026 16:00:30 +0200
 From: Leon Romanovsky <leon@kernel.org>
-To: "Liam R. Howlett" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
@@ -65,17 +63,17 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
  and a cover letter
-Message-ID: <20261129135036.GL774860@unreal>
-References: <33c6cf3a-6b18-4e09-bd5c-68ed2c34de56@kernel.org>
+Message-ID: <20261129140030.GM774860@unreal>
+References: <awlCy3vDs0fKx1ku@gremlin>
+ <awlNYsu1y8EhYgor@1wt.eu>
+ <33c6cf3a-6b18-4e09-bd5c-68ed2c34de56@kernel.org>
  <awlR9pQUjodcLjZK@gremlin>
  <20261127133756.455469-1-sashal@kernel.org>
  <awmJ2c87NSDjtSwp@gremlin>
  <20261127143124.1039470-1-sashal@kernel.org>
- <33de19df-1729-4d1c-a6ce-e10e240e0c57@kernel.org>
- <20261127180325.2304501-1-sashal@kernel.org>
- <61b33977-7c05-4d30-9a78-8fc711bd95ef@kernel.org>
- <20261127182602.2521454-1-sashal@kernel.org>
- <iesgqewdy4dou4owj5lhgfq23jcydmvs32qdgil6cklt4br667@bfvlauc3jyen>
+ <awmU4L01OH9kWEVv@gremlin>
+ <20261127153902.1320179-1-sashal@kernel.org>
+ <awmrvCPm6ZI7Yd7_@gremlin>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -87,53 +85,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <iesgqewdy4dou4owj5lhgfq23jcydmvs32qdgil6cklt4br667@bfvlauc3jyen>
+In-Reply-To: <awmrvCPm6ZI7Yd7_@gremlin>
 
-On Fri, Nov 27, 2026 at 02:30:23PM -0500, Liam R. Howlett wrote:
-> On 26/11/27 01:26PM, Sasha Levin wrote:
-> > On Fri, Nov 27, 2026 at 07:14:03PM +0100, Vlastimil Babka (SUSE) wrote:
-> > >Ugh I'm not sure about inventing a new placement. Rather focus on that not
-> > >being a wall of text in the first place? Because it really shouldn't be.
-> > 
-> > The part that's hard to keep short is the logs. Leon had an example in the
-> > other thread [1]: the patch came with a three line KASAN snippet, and only the
-> > full dmesg the submitter ended up sending [2] showed that the crash came from
-> > an out-of-tree module written to provoke it. That dmesg was 904 lines.
-> > 
-> > It sounds like a bit much for something under the scissor line.
-> > 
-> > [1] https://lore.kernel.org/all/20261125125739.GA14811@unreal/
-> > [2] https://lore.kernel.org/all/20261122103855.51859-1-lee@jaeyeong.cc/
+On Fri, Nov 27, 2026 at 04:46:58PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Fri, Nov 27, 2026 at 10:39:02AM -0500, Sasha Levin wrote:
+
+<...>
+
+> > >Where was this floated? I didn't hear anything about it? Was it another
+> > >decision made by a cabal behind closed doors? :)
+> >
+> > Hallway track during LPC mostly :) There's no "decision" here. Folks were
+> > raising both concerns: "the changelogs are too long, they suck for humans" and
+> > "the changelogs are too short, we don't get enough information / the AI fakes
+> > stuff".
+> >
 > 
-> I find it hard to understand your point here, Sasha.
+> I haven't a clue why anybody would say they were too short, I have never seen a
+> slopped patch where that was the case?
 > 
-> Are you saying we need to invent a new placement because there was a
-> dmesg wall of text with details buried in there that might have been
-> overlooked?
+> Why would adding more text address faking? That seems orthogonal really?
 
-I don't know what Sasha meant, but my point was that the stack trace in
-dmesg had been "trimmed" as in the example in the submitting-patches
-documentation. That example omitted very important information: the entry
-point and the full call chain.
+See my answer to Liam https://lore.kernel.org/all/20261129135036.GL774860@unreal
 
-We did not need to see the whole dmesg. It was enough to show that the
-entry point was not in the driver.
+The bottom line is that I started getting flooded with AI-generated reports
+backed by entirely fabricated reproducers. I expect the next wave of AI-
+generated patches to target driver-internal APIs using completely imaginary
+devices.
 
-missing line ->
-[   13.917427]  init_module+0x454/0xff0 [mlx5_dct_repro]
-
-in the commit message ->
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave
-  complete
-  rsc_event_notifier
+I'm in a relatively good position here, since none of these reporters has
+access to RDMA hardware, but it is overwhelming to review it.
 
 Thanks
-
-> 
-> I don't think accepting a wall of text will solve that particular
-> problem, but it is currently why more reviewers are quitting.
-> 
-> Thanks,
-> Liam
-> 
-> 
