@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795938067;
-	b=VCkFITb7NTLenytQ56dsQmkKvHKd0Xbd7M+3baFW+ILHZUVYdMH5pJcs7NMBBTqEr298
-	 E8+7ioTCXNoppmW6fCmqRLVfFm0xBl+lrrrA6tC3/Rn5A2NTy50Z+OOxXs/8IeTe+L4Qh
-	 14+M3XNwiiv/OkM7Nl8HyQOfiVJwJlm23qSTF3P+WIowntIBlStbUiXcBp4NYvVTq94EC
-	 muJ8/0fjRrXCEyd95NWAazbxiE4xoC8mBQPPIIPE+7JpNFlJetJ/le7bwcoGuX5gRI039
-	 TXw9zh/9VXk83kzRJxfJIgG9/MbuHGFKqEL+oXAmbGXVTCv3cwgPVpTu2vTyhEbK5aQ==
+	t=1795939535;
+	b=nTzHgBZOEZ4gnc8ZMeEvtxpjZ/TdmnqODNDEvZFoCvMVkxc6FrYptwUgltc/W2sA2SGz
+	 nYrcxWYFUR7Ho/b/SmlWu35a9/P/kLBf63dbp2a5UtpP5gHRC/5b7wIjb0kymOK1bXX5C
+	 PFJo7wm366Grtu04G3aVL4h8TQxekgjbW1JcatUvHeWcsCX6p3Hg2zRZJPjX+p9ByLJXO
+	 iikEn9JykQJ/m7Ic6ht8Npzy2AnQPLin4bUQ2o3TiKbbbrgVnijVCPSx/rAMstXhDVjfN
+	 +Ce6V8/b4Ara1ACpL9qAz0nbBdmbCXsbXE774+42rVEteg84EXMMV3CXOv9wHsfmGFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938067;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-MBO-RS-ID:X-MBO-RS-META:X-Rspamd-Queue-Id;
-	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
-	b=UuZZIjn/xfDXveCa0/4k/tLA7kj4POiuCiINdGxRMlSKCTkaQWzSxwKhUr9pncm8I9Qs
-	 uPu5Skm9fyCfAJs2uJd6DcwH3HLaWxLlEteC0B98+z0aFvWL8dBQW9ywx9zVHVi/NAlmd
-	 iXNah67GX65riKSqHHiD37uUeYSFbVSo0YllHjohiJuCDWYhQHAzlj1p69r7ZzIPdHd1K
-	 7jrWVGON4Vk+5wqrWs76F3k0osp84ojfUTZQ9lBXZyzCkxjfGa2bMASGcqjIxzueep9Z+
-	 I4eYLVOXhBiuWV0DP9ujgYJfI/dFid+PTZTYpLCDjLLHl3EjfdEZWxx126nAlbOBl8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795939535;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pLviY3vRdRyfZhzndXFmm3YOj+ACoy7uuNmXGVZL1YE=;
+	b=OME1Lx8akVGh8LGxary2Eh4wDkFQjPRjt0Njjc2gd5+S5GnvfXwfz0nMiLjRkC1svb0U
+	 AXqfNrx3tcVqqyJDT5wlYGIs6l8BuKXRU5xpn3O+FFjiLZTrmmJxGdU6fSYZiBXiMFh/t
+	 Gg3IY1savy3hEhmBk/ugVeUp7fe0QkXQU5GGWSFn45Z8F4Ydzq0Kwt1XHxKZkOXENyCwI
+	 +iHimiVBTgvctE3f5O1vu+jEqwfesAsyqBn/XZjQwm7jPmKdg9UAKcHcAKsvFxfdz2sSN
+	 QPo6miDUDFoGRlzZUyvSCG7Ak+gKaIN3kPv9UONLVRHQRa8nHLk93ZQxsFEQLNgCxzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dc78UcKS;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq6v1mnV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4A5606A31C;
-	Sun, 29 Nov 2026 07:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4A5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6F2606A31C;
+	Sun, 29 Nov 2026 08:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dc78UcKS
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcfGH5hwyzMlmW;
-	Sun, 29 Nov 2026 08:40:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1795938061;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
-	b=dc78UcKSbdcYbpkJz4dBdb7M3nUmjgT37L7fJ7HQaSxCYr/j1/k4g0PrsrGvD8nSYZle3E
-	m6soAUpxPsgFctwR049zr75FmF9pil2HUSpWRKM1WmUEq9l5X1Tp3JmvIpUZYUQI1jQdiN
-	NgaCO/XgMVnSOHqjJqx6kU5s5UFjo2po8TJm+K6ge7QTBr0yDWYVT/CzPZBCA9ofX/S+Zb
-	lEd+kUrpQXajCtZ4IvI96mtr19+RP+1mv3CVWnVlAa36zvv4uEMAX1GWQ4JRRWxvNYMK90
-	A1SY8lh8qYo9Qt2/GPfBSo1BJMvSeZ+lowOdtNjFlLNCANVjWDqCc3iI2oFoRA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of manuelebnerli@mailbox.org designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=manuelebnerli@mailbox.org
-Message-ID: <64a9e601da9b44bd8f8b141023c5b214b89cc34e.camel@mailbox.org>
-Subject: Re: [PATCH v2] slab: fix the kernel-doc of kmalloc_flex() on
- counter overflow
-From: Manuel Ebner <manuelebnerli@mailbox.org>
-To: arina.kharlamova@mbzuai.ac.ae, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan	 <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Kees Cook	 <kees@kernel.org>, "Gustavo A. R. Silva"
- <gustavoars@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Hao Li <hao.li@linux.dev>,  Christoph Lameter	
- <cl@gentwo.org>, David Rientjes <rientjes@google.com>, Roman Gushchin	
- <roman.gushchin@linux.dev>
-Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	linux-mm@kvack.org
-Date: Sun, 29 Nov 2026 08:40:44 +0100
-In-Reply-To: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
-References: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq6v1mnV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B361F000C1;
+	Sun, 29 Nov 2026 08:05:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795939535;
+	bh=pLviY3vRdRyfZhzndXFmm3YOj+ACoy7uuNmXGVZL1YE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cq6v1mnVqDaQ23/tkOJjSQ7+Tg1DJqRt68i0t3bpSDSTakrd6BaGhvEESn6+2bnP4
+	 ZsNuSFP/Q6oIsw4tNUuTvnND9ppa6PoRnGYSWqPO6m8Jky2i7O2wiokYHTnOejDnVr
+	 VSDBreiqQbwRZddQUqllVV5zAbmTKvCu/5sPXBgX1EV5WJAwX3xpDyYgtohJQ6wWr1
+	 nONMOqibDtHgy4OI7thfPL1eW6Vjrsd8x16rXHGe7NhISa40S0sdrFRc95OToOpkPY
+	 KJhDjez1NWWKs//PwzUWdfdeYkk/EuJIROvNDKwJHXLnGbp+DVZaue+I3qSBMpHwAa
+	 N36yQB+/DD/hg==
+Message-ID: <df266692-7078-4313-8d03-6d0863077147@kernel.org>
+Date: Sun, 29 Nov 2026 09:05:24 +0100
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -83,76 +51,97 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 56d5ac669de922cbc2b
-X-MBO-RS-META: b69k6u3kbq11k6j7quksn1sm15d5snb7
-X-Rspamd-Queue-Id: 4jcfGH5hwyzMlmW
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs and
+ a cover letter
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Sasha Levin <sashal@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
+ Linus Torvalds <torvalds@linux-foundation.org>, Willy Tarreau <w@1wt.eu>,
+ Leon Romanovsky <leon@kernel.org>, Mark Brown <broonie@kernel.org>,
+ Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>,
+ Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>,
+ Andrew Lunn <andrew@lunn.ch>, Jonathan Cameron <jic23@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
+ Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+References: <20261126171926.2766137-1-sashal@kernel.org>
+ <20261126171926.2766137-2-sashal@kernel.org>
+ <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
+ <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local> <awjopqoCJqwChwnF@laps>
+ <awlCy3vDs0fKx1ku@gremlin>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <awlCy3vDs0fKx1ku@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Arina,
+On 27/11/2026 10:18, Lorenzo Stoakes (ARM) wrote:
+> +cc Laurent who is probably interested in this and AI policy stuff in general.
+> 
+> On Thu, Nov 26, 2026 at 09:19:18PM -0500, Sasha Levin wrote:
+>> 2. I'd argue that LLMs these days have the capability to write better
+>> changelogs and most of our human authors. We just need to be better about
+>> laying out our expectations of them.
+> 
+> Strongly disagree with this, it doesn't match what I see in practice at all.
+> 
+> I'd say that >50% of my review work is of AI-generated patches now, and the
+> commit messages and comments are consistently appalling + seriously painful to
+> deal with.
+> 
+> It feels like something they are fundamentally bad at.
 
-On Sun, 2026-11-29 at 10:04 +0400, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->=20
-> Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
-> in flex allocations") removed the counter overflow check from
-> __alloc_flex(), but the kernel-doc and deprecated.rst still say that the
-> allocation fails if COUNT does not fit in the __counted_by() counter.
->=20
-> Update them to match the code. While at it, fix the Returns: line of
-> overflows_flex_counter_type(), where true and false are swapped.
->=20
-> Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling=
- in flex allocations")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> Found by checks derived from the spec2patch kernel API specifications,
-> with the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix.
-> ---
-> Changes in v2:
-> - Shorten the changelog and the comments (Harry Yoo)
-> - Rebase on slab/for-next
-> - Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c=
-8@mbzuai.ac.ae
-> ---
-> =C2=A0Documentation/process/deprecated.rst |=C2=A0 7 +++----
-> =C2=A0include/linux/overflow.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 5 +++--
-> =C2=A0include/linux/slab.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 10 ++++------
-> =C2=A03 files changed, 10 insertions(+), 12 deletions(-)
->=20
-> diff --git a/Documentation/process/deprecated.rst b/Documentation/process=
-/deprecated.rst
-> index 22a5e62c92ea..ea392cf36fb8 100644
-> --- a/Documentation/process/deprecated.rst
-> +++ b/Documentation/process/deprecated.rst
-> @@ -405,7 +405,6 @@ become, respectively::
-> =C2=A0=09__auto_type ptr =3D kmalloc_obj(struct foo [, gfp] );
-> =C2=A0
-> =C2=A0The argument gfp is optional, the default value is GFP_KERNEL.
+Yep, the commit msgs only look good on the first glimpse, pretend to be
+good, long text, some code snippets, explanations referring to code
+logic, but when you read them and actually try to understand what
+message is saying, then they just suck.
 
-could you add this diff in you patch?
-https://lore.kernel.org/all/20260909141255.1367539-2-manuelebnerli@mailbox.=
-org/
-
-Else looks good to me.
-Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
-
-Thanks
- Manuel
-
-> -If `ptr->flex_member` is annotated with __counted_by(), the allocation
-> -will automatically fail if `count` is larger than the maximum
-> -representable value that can be stored in the counter member associated
-> -with `flex_member`.
-> +If `ptr->flex_member` is annotated with __counted_by(), the caller must
-> +make sure that `count` fits in the counter member associated with
-> +`flex_member`.
-> diff --git a/include/linux/overflow.h b/include/linux/overflow.h
->=20
-> [...]
->=20
-> Best regards,
-> --=C2=A0=20
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->=20
+Best regards,
+Krzysztof
