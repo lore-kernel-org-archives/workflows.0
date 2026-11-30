@@ -1,71 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052752;
-	b=qdfFAWqJterYZfLtwdzkQSxYCccRZjH+R4lI+/y8MeIpzdjMTLD/bTYQ5T6+mXJ8CkTq
-	 J+zw1T0SDQJxHQHYm7x+MBKQEf1ashD9GnTv47pSSStmxv5MaUSKLSA2wZ6IblxYmcS4v
-	 jTnCNu6yUWFQ5TyPcEOS+g1PWLA5GD7ksTkdwhrK34YSk1ItrZaW/m+HzgxpokE/QVg08
-	 kpDKDQvL1QSR5WBe/8tQretVq55UKVgAtdD85qbx8IVFAEnZDpeGH8aGRzeLIyKivA0Gg
-	 3IzukzNm40S349xrb4QgWNbJH3VEB+ctijclqGNTZdH43r5k7r93Oocfx23TILnfcFA==
+	t=1796053062;
+	b=U2jc990bEg2pb8vVUzpRu5iJE8XIc6AQB/I2PXuS2xaorp5V28iDcq2uTlc2rumQY69F
+	 Uqh3IO9nTSKIVUbmlAeryWdoqwe1fFlHcf26vgo6iSzYDtJkennduzin9oDxEkGMf70Ix
+	 ZH6g5W8clOv+de72hhAGNP8kyhwKSLB+nm8+d9Nbaay37xTWtl+JwFnoZQtOHgemkvLjG
+	 vJok40zbdSiphdTt/qG5kQsFzclbEUYPpVWU+TCWClHCQkJiuQNQsaTcVe0I2aok5IbQ3
+	 nUBttSDNTkE7mrsVjwp4TlSts6vJ31rqAe3aR/mLSizSsitdHWFnqFK99vAo5rgMXoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053062;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L2llieYhukYxqdicy+dqijCKnqloisp5NkMw0VyYt08=;
-	b=gA3Wkw3TzSK+NWCQAA/fb2HR0p8okhZVnh8zyc2rWG7iYirA5m5G1it6wCBQhHZq8nIR
-	 EWcfsQJPUWTrNeCFjekz+ku1cWwPIK5Au56P2WExk8EpxmDQ4vu3SiUwdpv7pj8GZG5PO
-	 71nLkDMicQMPsoaSRN9wQTRyF5cg0XmYgbJiJh90STtdU+8OLT4wTkhKlNzTXFzJJEtgv
-	 PqeUFflGf5b8NYL1Z6eUVEfSG/JUNzXoRTvS4TVc/J7lV1SPgJRV1yCheV43kOoDyhpPL
-	 i8suettc+viN9FwvVmk3xJUldr9qHx1/u8jaXZbDod+tCvIsUzeIaGzZgEeE4booYHQ==
+	bh=lM81wyMInOCzZFY/dqrtesruYlPI6nNy4FWCg/YhlNg=;
+	b=K05d4a/PXIhhxySFLZTykonpc9YylE3k9pgePuSGcdXtbHMrNzP+5BrH+J0a9GkBCJ2H
+	 lEcnVV6U5EPvRNCzwF2a0aDPVqOqCLMKuxeEWZiH0+nUD82J37mpI8CpEGQvNNAsuEbuL
+	 rfrgXyD+UnJgknxa1pcXg9HJbUPe7P3oKJnLWWpunSPluL27jl9WVcn4K3xwfY013vRbh
+	 86+5r4dyxEv/yiHy48gwk5dVy1TR+ouGADEVdfoT6UK2K6QMPhjipnGsZQL5IbsWJNtTP
+	 csdcmWN6bElR9PMrXe4alXP/bX5Fr8Dk32ujzpFGHPMjwfuLfXJ4NE3nrgtHgYXWy9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiRGMKsu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i60xuSf6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68916606A325;
-	Mon, 30 Nov 2026 15:32:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2333D606A31C;
+	Mon, 30 Nov 2026 15:37:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiRGMKsu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544341F0089F;
-	Mon, 30 Nov 2026 15:32:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i60xuSf6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3E11F0092F;
+	Mon, 30 Nov 2026 15:37:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052751;
-	bh=L2llieYhukYxqdicy+dqijCKnqloisp5NkMw0VyYt08=;
+	s=k20260515; t=1796053061;
+	bh=lM81wyMInOCzZFY/dqrtesruYlPI6nNy4FWCg/YhlNg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YiRGMKsuuCu+96H7Fgq6O/ee1hQmLFSrKWpLBqzQ1vkIg3AvILK/DRaIITjgOlZ3i
-	 NYcAlNwmRYL1+0XJCcjh5xVvMOwxilm/mBRa/QCNeJAkde+yLWAexyoqROmLieTaT3
-	 yKvpVGlBdXM25uWhd22WAWwQp0InYz9TQXue6D6pSQGyPWJVVr7kpVxcskea9xBBT6
-	 a3FiRw2/nFyl13C+GM6LW60CtOdR2YYctJ39H2bwHa1dqcByRNPxzijh1B9PlJelIG
-	 eNCMXXF2FTeF6upq9xMEaWVGF35qk6z0XjT7mGr1JJQKoiyuNRetnFPDQvoPFBV5zT
-	 AsafYGB9Vyvrw==
-Date: Mon, 30 Nov 2026 15:32:22 +0000
+	b=i60xuSf6/Wg6pV0Fh1gbVkWBD4RFpeE8i03uqAReP5bIf+9Luo98tUIHu5q7sdBz3
+	 ztPynlHOLK+av4MaBb0j347x5IudcQ5RciLjQ6Jgz56+gJjggPzMF3otM5P4mZ53Gi
+	 GVje7kFRaM0HoGCcyU0kWq75Zbg7whxehzGorlgyzvxtlemnJA61AGI+LKddGqeVG6
+	 7EDkDdxmRKsv2e+TZxY+mNosoORVuQzJwr5com5l9GuaD4HA8n9DaadoeYf1sP/LcS
+	 huVE/ROQsmhKr2crOCPDmdERpPKiq/xIn1xWpyWpLLdflgZfgQYaoRyTo5MB88gkkU
+	 CsbhmWNkw6d6g==
+Date: Mon, 30 Nov 2026 15:37:33 +0000
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Sasha Levin <sashal@kernel.org>, 
 	"David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>, 
 	Krzysztof Kozlowski <krzk@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Mark Brown <broonie@kernel.org>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>, 
-	Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-	Jonathan Cameron <jic23@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Theodore Ts'o <tytso@mit.edu>, 
-	Security Officers <security@kernel.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+	Linus Torvalds <torvalds@linux-foundation.org>, Leon Romanovsky <leon@kernel.org>, 
+	Mark Brown <broonie@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>, 
+	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+	Jonathan Cameron <jic23@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Theodore Ts'o <tytso@mit.edu>, Security Officers <security@kernel.org>, 
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
  and a cover letter
-Message-ID: <aw2WsBotfSWlrkvd@gremlin>
-References: <20261127143124.1039470-1-sashal@kernel.org>
+Message-ID: <aw2XZmRzF4rMXdUM@gremlin>
+References: <awlNYsu1y8EhYgor@1wt.eu>
+ <33c6cf3a-6b18-4e09-bd5c-68ed2c34de56@kernel.org>
+ <awlR9pQUjodcLjZK@gremlin>
+ <20261127133756.455469-1-sashal@kernel.org>
+ <awmJ2c87NSDjtSwp@gremlin>
+ <20261127143124.1039470-1-sashal@kernel.org>
  <awmU4L01OH9kWEVv@gremlin>
  <20261127153902.1320179-1-sashal@kernel.org>
  <awmrvCPm6ZI7Yd7_@gremlin>
- <20261127165951.1741013-1-sashal@kernel.org>
- <aw1q05t0GOw_v9kt@gremlin>
- <aw2Kb9LzRwYzTn4N@laps>
- <20261130145245.GC31440@unreal>
- <aw2OIXylx-udNiyl@gremlin>
- <20261130150418.GD31440@unreal>
+ <20261127110851.ce0b89df5ad254c9f2125801@linux-foundation.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -77,52 +78,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130150418.GD31440@unreal>
+In-Reply-To: <20261127110851.ce0b89df5ad254c9f2125801@linux-foundation.org>
 
-On Mon, Nov 30, 2026 at 05:04:18PM +0200, Leon Romanovsky wrote:
-> On Mon, Nov 30, 2026 at 02:55:31PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > On Mon, Nov 30, 2026 at 04:52:45PM +0200, Leon Romanovsky wrote:
-> > > On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
-> > > > On Mon, Nov 30, 2026 at 12:40:31PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > > > (Sigh, I guess I got dragged back into this... maybe I'll regret it :)
-> > >
-> > > <...>
-> > >
-> > > > > You're adding more work by doing that, also where we want cover letters for >1
-> > > > > patch, you're now making the _key_ means of getting a gist of the series
-> > > > > actively worse.
-> > > > >
-> > > > > So again, please, don't do that.
-> > > >
-> > > > Cool, if there's a strong objection to the cover letter approach, let's figure
-> > > > out some other way to make it better.
-> > >
-> > > Somehow, we survived the pre-AI era without long cover letters for
-> > > individual patches or even entire series. I wonder why that should
-> > > be different in the AI era.
-> > >
-> > > I think we can all agree on the following:
-> > > 1. Less text is better.
-> > > 2. No to AI prose, but yes to a function ladder.
-> > > 3. Don't hide basic information.
-> > >
-> > > Even these three items will significantly improve our lives. We can tailor
-> > > additional guidelines later.
-> >
-> > It's funny that you are the cited counter-example
+On Fri, Nov 27, 2026 at 11:08:51AM -0800, Andrew Morton wrote:
+> On Fri, 27 Nov 2026 16:46:58 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 >
-> It is probably my fault, I tried to ride on Sasha's work in this area to
-> solve my issues (item 3). He tried to help me.
+> > I've got the distinct impression my views are not welcome on this topic,
+> > rather had that feeling from the start
+>
+> I agree with everything Lorenzo has written!
 
-I completely get that need, and I agree if there's a way we could improve this
-I'm all for it.
+Thanks :)
 
-But I'd prefer this stuff in the commit message, and separate.
+Questionably, I decided to re-engage here.
 
-This patch is conflating a number of things all at once, and I don't think
-succinctness and correctness need to be distinct things.
+>
+>
+> I dunno Sasha, everything here seems rather .... wordy.
+>
+> Has anyone tried this:
+>
+> - find some tens of *good* changelogs
+>
+> - get it to crunch on those in order to
+>   generate how-to-write-changelogs.md
+>
+> - argue with it for an hour, as always
+>
+> - add how-to-write-changelogs.md to Linux
+>
+> ?
 
-As you say this has been the requirement for all of the kernel's recent history.
+In general I think running a bunch of different models at different levels and
+figuring out _what works best_ to achieve that goal is probably a really good
+idea!
+
+Then you could say:
+
+"I fed in X AI-generated patches to Y models (<brief list>) and found that this
+reducing commit message size by Z% on average, I manually spot checked and the
+content remained reasonable <or whatever else here about it> etc."
+
+I think some experimental data is tractable here.
 
 --
 Cheers, Lorenzo
