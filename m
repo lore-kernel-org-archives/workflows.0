@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108911;
-	b=YmyYkjnh6Kkp5i4sBv3VRdEccY+s23cPvvPZY++m5kAjJW6p6e+C1cufG1COyQtCCrA6
-	 zQgTgEnHj6AL2/yunG4qOc6GnhWAVy0aUlycjdVxAZmtAOCN4x+kG+rgeBcwTJlXAHtny
-	 GbyN/zfDzq9UCAzJHmz876OIgY8ZlyTAt68+n9W//vBcFeOOuPz6zDur4dktwysUSO/a0
-	 2IuVIeImrj0M5O6jdZmWpmzvmt4Ij9ByKIrx4xLg+f1ZV00DKaYhsMGwSJTFoVfyBSpwK
-	 p2MObqO6Y+Oc7Ay+Xz2ShcZkRfXAevmzuC/n4LHW8bILig02A7n7OBvx8V4BgNs5dBg==
+	t=1796149385;
+	b=1njVgXcXcPEB8gC85YMbnAleN5N/S+mltUbOvcq/iXce9cea7uqO/sRq0Dw31BhU3sd5
+	 G2BAJ26gmBsN2VjzaJAZidxvjVPc0IyUbKQDlJIhbctmeEidC0PlSIrR1QtXmX/v7km+b
+	 thbInmAJKcVczIzy1nt5LpC2WRJ+JI7USHueFWO0LA0r+aQ+skeNShiE5fyvsDUEwTMSE
+	 eTSt+CFNDyrmwudC+A35VFl2LRfJ/v7+4Oyhpbv9TsJe1RCAdO+6NcEKbsltin0FxOSd5
+	 Q1t/xPImfVvM0mHxTybL3MGLZP1RKEA8rpDv1aJj0qSwqQSImAZrdzc3RtXVgmJZUTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149385;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nZwBzsCKRiV6aTSQgHvgLPXsZlR5e9A5xTIGp6KWF1g=;
-	b=wIK6nlggmUO3VtzkMxZoyuenQO4RMho+/dGHn2uAHPMAEnpxxuGUX3ne6z7JO7U6QFrY
-	 uj542j6AdRqvBOvDjywaFXughgiVs6HnobQqY2v/YRbxBK9hhhzthfkHxlcUw3qrM9KH2
-	 wNWXMko6YThoBL2tRoy0Ae+QlrB3xNQRJn8jivxsF1Msj1t+63H+yKOCzCYArRt38tESB
-	 W0RarXq2gjWes428GIL0F/llx9xMp93AYQrLB1Aqee2R5R23/XXzWCOlLGkjNGCBibnTd
-	 Ayi1F2E916hsLZ5TA/Wx+gTFjQnDwUIHo9TD6ELwC+a+V9/Akj7yrVb9C58dmx12grQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=82jWtMdPeq89hAdP6iXRfkRt4XwmFG9bWbe6tOpz/ik=;
+	b=tQPOxKvmsJfP3zojy4UDflqZL9ohkL6tdMzM+K9IPnuBcFyrPAbl0EVKi89ShCnOHAsY
+	 TeSvaP5leP+fiUSceTmDHhxvm8Y6kKiIAv+jz0IvE+ucCWgTCq/xvMGBiL6gb0l6rDrJ5
+	 DIXAox9V9Uwlt6cIUn8znFDKvCd2u4szhA3cIH0+ktM8iFY+faFqXy2CNBk3Kg3EdWzvt
+	 nFYlGmlEeAdfSxO3zvPxif7VNypbyrPu2CSQQvrP5b4ND7B2bGCWAwWl5N0cboCh/69YL
+	 ZFggCmZi1lWqouHdYUCcnvu7q/DEysepmsfMn4jyTA6tYOLbNOsThlfpV/qwjfCFQUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2vGb9xb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFJ64qA4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C858E606A6B6;
-	Tue,  1 Dec 2026 07:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56EF606A684;
+	Tue,  1 Dec 2026 18:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2vGb9xb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FDE1F00A1A;
-	Tue,  1 Dec 2026 07:08:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFJ64qA4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680111F00A24;
+	Tue,  1 Dec 2026 18:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796108911;
-	bh=nZwBzsCKRiV6aTSQgHvgLPXsZlR5e9A5xTIGp6KWF1g=;
+	s=k20260515; t=1796149384;
+	bh=82jWtMdPeq89hAdP6iXRfkRt4XwmFG9bWbe6tOpz/ik=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m2vGb9xbLLtbxuTQujLbjmr+eDjUXyJlcOs835ZiRud/klvwRzCro5T5AvkyinPQL
-	 XqELpX9UdPTNg2JFEbkEjhQ7JXnndp+tIP+/Pt1WWNfru1gXAAdCi8m9s3LJWZvUk9
-	 G+4kbqhs1kRSHjB1tWOnTkWsa8xcw67PFvC8+azE18yQUOmUMVrBkqkESbNxn4ZYOc
-	 i8/A5vdChsKCjXs5PcLfYtbnOyhkQZYIL+ksFDuv5Bo3mI7ZoGPoyxiKJY+JPnnDJH
-	 JY2Cn6WrD9yO+0+BxkeFcd/TeIJ41hWXzzWdaVUkr1NR15jFEwEMdDSY6vjTHGtFwy
-	 xQDgh/VUWX+hA==
-Date: Tue, 1 Dec 2026 09:08:27 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
+	b=FFJ64qA4sbb9BdPvN0hkC7BlTDor2vxCAVsCTVZAPCDWam3xrkD2nSRP8dm3y/nWr
+	 U9IbMOETVbblM9R1G1B+jbv/99GOowWQjrtMYiXsoELeV++O+KWZCEbFwWbvxAQI66
+	 v5vAb6NPT53DZpXWniIV12cKBoRuK9SjrZxzuMARMXyr8LtdJnpyy84FzN9JaK5Ij5
+	 9yV8onIa9O3FcKWQIIJxF39skgvy9g2VWki1QKsfk9VryQTk+bVQefSCS1HL5d4a53
+	 mLwSEQYAzwCIh1TLa6h8Hr0RQB8sh2pds0UjFAWprFoXkjcuM93J54SltnHwFdci9S
+	 9fgHnxQJmknmA==
+Date: Tue, 1 Dec 2026 13:23:03 -0500
+From: Sasha Levin <sashal@kernel.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
 	Linus Torvalds <torvalds@linux-foundation.org>,
-	Mark Brown <broonie@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>, Mark Brown <broonie@kernel.org>,
 	Geert Uytterhoeven <geert@linux-m68k.org>,
 	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
 	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
 	Jonathan Cameron <jic23@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Theodore Ts'o <tytso@mit.edu>,
 	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
@@ -64,9 +63,8 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
  and a cover letter
-Message-ID: <20261201070827.GE31440@unreal>
-References: <20261127133756.455469-1-sashal@kernel.org>
- <awmJ2c87NSDjtSwp@gremlin>
+Message-ID: <aw8Qhz-tjPG4sfLJ@laps>
+References: <awmJ2c87NSDjtSwp@gremlin>
  <20261127143124.1039470-1-sashal@kernel.org>
  <awmU4L01OH9kWEVv@gremlin>
  <20261127153902.1320179-1-sashal@kernel.org>
@@ -74,7 +72,8 @@ References: <20261127133756.455469-1-sashal@kernel.org>
  <20261127165951.1741013-1-sashal@kernel.org>
  <aw1q05t0GOw_v9kt@gremlin>
  <aw2Kb9LzRwYzTn4N@laps>
- <aw2LdA9hmx5lDvXc@gremlin>
+ <d26c1cf4-9151-483e-866c-54d4230226eb@kernel.org>
+ <f580db73-0b6e-46b7-8e84-720a69093e66@infradead.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -84,43 +83,24 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw2LdA9hmx5lDvXc@gremlin>
+In-Reply-To: <f580db73-0b6e-46b7-8e84-720a69093e66@infradead.org>
 
-On Mon, Nov 30, 2026 at 03:30:36PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
+On Mon, Nov 30, 2026 at 09:12:21AM -0800, Randy Dunlap wrote:
+>
+>
+>On 11/30/26 9:05 AM, Vlastimil Babka (SUSE) wrote:
+>> On 11/30/26 15:38, Sasha Levin wrote:
+>>> Cool, if there's a strong objection to the cover letter approach, let's figure
+>>> out some other way to make it better.
+>>
+>> I hereby strongly object to the "single patch has a cover letter" approach.
+>
+>+1
 
-<...>
+Sure, let's drop this approach.
 
-> Anyway, to keep it short and sweet - change this patch into:
-> 
-> +The commit message **MUST** be to the point. "Patch formatting and changelogs"
-> +in Documentation/process/5.Posting.rst asks for a changelog that conveys what
-> +its readers need "in the most direct and concise way possible", and "Describe
-> +your changes" in Documentation/process/submitting-patches.rst says what that
-> +is. Keep the message as short as its content allows. Leave out markdown,
-> +labels such as "Root cause:", a restatement of the subject, lists of what was
-> +checked and the story of the investigation. Quote only the few lines of a log
-> +that identify the problem, see "Backtraces in commit messages" in
-> +Documentation/process/submitting-patches.rst.
-> 
-> Only and I'll happily give a tag. I suspect others here may feel the same
-> way.
-
-I would like to see the sentence “Quote only the few lines of a log ...” removed.
-This is exactly why we are getting fake reports.
-
-https://lore.kernel.org/workflows/20261126-backtrace-timestamps-v2-1-7bae8dce162c@nvidia.com/
-
-The “Backtraces in commit messages” section of the documentation is also
-incompatible with some of our debugging tools and aids.
-https://lwn.net/Articles/1103714/
-
-Thanks
-
-> 
-> --
-> Cheers, Lorenzo
-> 
+-- 
+Thanks,
+Sasha
