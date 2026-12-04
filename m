@@ -1,47 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421749;
-	b=PeJ2nxergiuQwgC6+hgXyeMylrjGzwrtsXvY+2DJn9vqGURHSz5s0fTq65CnPgaM2YRp
-	 tqyLM5kDy1vsLPaFoxdV9tSqUcoV51NIlb2kXipHBo9MJMJAP5RjoNnVF8pMmmSiFNoYP
-	 2hL93KRsCWLBWpMjXt/jbrbJO+IdLjEGF05zqVhy09lZmYiD7O+u6gJuNvFee9k7kkqYc
-	 7hLfn8e4zNsKgjqhMve2LUPUu5Wc07kuHeXr2PbdyV8eUGmhfbvaOrMU2MpvauNpBcI9o
-	 EX4LPRljbSFoAEoz4V4N5J3KGI/muZTYLNErHAXY6Yf1BZzy2HxsilIyVQ17xg3ZpIg==
+	t=1796426664;
+	b=GNjbYh4RhSEaNoI4ZFjoZkL+TU2BAWMN0g78KgZ1n9zIwTuVEyU3m7msSOhnlWaToLA7
+	 uXAwIjbR516V+Qt55MOg7VulOmbOrOsqh1qzB7vgqYM9JA8iT1k/dGzcd5kyJ+VdXJoaV
+	 eYpsZUGVrd974wQnd25vd9Z8Nna5HCuVAawc8gTyJzajwfYTW0OT+lTPuL4s4OEE0kUix
+	 pTioIprQIqWOgFP6KG+xBQ6f4H/IRLvsEhtVLvezKTLjJqI8ZULwoLsSKolEsMRhWSEP4
+	 sWZNNj49uRtHchGqK7H0NSFTeRTjXZ1AZYtjGSqt9S5EQioN51s0wntQrg74Oc6SdzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426664;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=l1WdjiaPMuLwAMsxS8fEeeOOtopGLmMuZA3TsBpxSM8=;
-	b=1d2f7MmYMWdDMe4bPtsX5MwLeOAc9iEEqiMzkbBZaPUvcMSwioOJoXzlW2KKjwsgj0RJ
-	 bnXjsJ02br+USfSherxROvivsnUafcpTSufmebpkkn3rXTSa2znb0y/lkvN5kfKDvS+J2
-	 gSoMEgzxeMAyZPFYYua+hw6TyViWq4HXdfoL4nfHCn0lSHQupY9UKYZKIRx/lXx/Kp+AC
-	 KYiKoLmMjHlb5zRQMtMfzAZFzoFQT9N8rqozPZVjikQzWc0rIEek/o6pH9dvdiuVaCUyi
-	 mT9wBfO5eOasHapTo1Zl/GFWLbPTB/nOnhmvLXqpAcJvvzMvO9tI/cSyWjJBrdUNgRA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3C1pNKIIaQMn02oQ48wzpTWNFcc58KAANRH6Cx1Knak=;
+	b=uAdHMG8TSzGfvHMbqD8SD//r1CF0Ksley5lqS+nYlK41J4P7fihL8p6Fx0vh9JCC3oJC
+	 00Lm6l3R2IMuy1YGrF7lMpaYp4Ey6EzCOHd23zT/PDzmwPFxqifAdL+TwRA3kT+S9IxTq
+	 POsIky1thg+UTuKIJH0nGodSdcQlx3zR7pK0+gIS3z5NN44j3fVvpCEsRdR13Yr89z46N
+	 OSr7p10i4KcixrxyUzL9atk9fwsEv1kdUkjuEOeXX9tDdqCAYEplJ8rp/N7gNLOs1PFDe
+	 fH8I2zRTEP4XtsglBrSS8678vjsA7OdaTIgVUcZQOYzQTzrUCxT4koodn4aXKKnFd9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d61ycj+p;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ugNA5RPs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EEBF606A330;
-	Fri,  4 Dec 2026 22:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 405DF606A32C;
+	Fri,  4 Dec 2026 23:24:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d61ycj+p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96BF71F00936;
-	Fri,  4 Dec 2026 22:02:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ugNA5RPs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401321F00936;
+	Fri,  4 Dec 2026 23:24:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796421749;
-	bh=l1WdjiaPMuLwAMsxS8fEeeOOtopGLmMuZA3TsBpxSM8=;
+	s=korg; t=1796426663;
+	bh=3C1pNKIIaQMn02oQ48wzpTWNFcc58KAANRH6Cx1Knak=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d61ycj+pYHAZUTIOvTZY5QCS6zUjRNjjXg5oC2tn5JN6Pd7edgke3kkemWl2rivbB
-	 xXJMI24dSb+0i29W6YNNllh79TsXsa/K+yNfWYV5dYp7Y387KPY3C89sImJ2TWrolS
-	 2GPvPG7kdOPM8afPVe6im6bIpknFz45S5S3rPrLk=
-Date: Sat, 5 Dec 2026 07:02:27 +0900
+	b=ugNA5RPszUmXODY95qW+T02QOf7dIN20IcpaquviOIvTiXR4Q+s7kS67+4mpH68ap
+	 VAHQzdxBUUYpg1QIVPYzPIQi7orzoBXzsN75AewS6IrC66j4N7/xhpARwLjj/WPrvG
+	 L93cOFTQFe9T7je8dI193V7TlNGnCO+PWFH2jMok=
+Date: Sat, 5 Dec 2026 08:24:21 +0900
 From: Greg KH <gregkh@linuxfoundation.org>
-To: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Srinivas Eeda <srinivas.eeda@oracle.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+To: Srinivas Eeda <srinivas.eeda@oracle.com>
+Cc: Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Daniel Pereira <danielmaraboo@gmail.com>,
@@ -49,15 +47,14 @@ Cc: Srinivas Eeda <srinivas.eeda@oracle.com>,
 	Avadhut Naik <avadhut.naik@amd.com>, Alex Shi <alexs@kernel.org>,
 	Yanteng Si <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>,
 	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>,
+	Todd Vierling <todd.vierling@oracle.com>,
+	Nick Desaulniers <ndesaulniers@google.com>,
 	Will Deacon <will@kernel.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, todd.vierling@oracle.com
-Subject: Re: [PATCH] docs: process: Update Oracle's hardware embargo
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v2] docs: process: Update Oracle's hardware embargo
  ambassador
-Message-ID: <2026120548-tinwork-pager-1fcb@gregkh>
-References: <20261203072001.97054-1-srinivas.eeda@oracle.com>
- <2026120327-prudishly-marbled-5ff8@gregkh>
- <aaaed0dc-7175-4a67-b6aa-89d355f4caa5@oracle.com>
- <CAKwvOdnCWQaHGRPFmgCJv2rM_uRydxmYhzHMsTrgJWh_8pdxBg@mail.gmail.com>
+Message-ID: <2026120508-duh-stole-5364@gregkh>
+References: <20261204210253.215808-1-srinivas.eeda@oracle.com>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -67,33 +64,27 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKwvOdnCWQaHGRPFmgCJv2rM_uRydxmYhzHMsTrgJWh_8pdxBg@mail.gmail.com>
+In-Reply-To: <20261204210253.215808-1-srinivas.eeda@oracle.com>
 
-On Fri, Dec 04, 2026 at 01:21:44PM -0800, Nick Desaulniers wrote:
-> On Fri, Dec 4, 2026 at 12:53 PM Srinivas Eeda <srinivas.eeda@oracle.com> wrote:
-> >
-> > Hi Greg,
-> >
-> > ...
-> > >> Signed-off-by: Srinivas Eeda <srinivas.eeda@oracle.com>
-> > >
-> > > For some reason you didn't cc: Todd on this, trying to sneak them in
-> > > here without them noticing?  Please fix that up, AND get their
-> > > signed-off-by on the change for obvious reasons.
-> >
-> > My apologies for missing to cc Todd, will send a v2 with his signed-off-by
+On Fri, Dec 04, 2026 at 09:02:16PM +0000, Srinivas Eeda wrote:
+> Unfortunately Konrad Rzeszutek Wilk has left Oracle. Nominating
+> Todd Vierling as it's ambassador for the embargoed hardware issues
+> process.
 > 
-> Is Todd incapable of sending?  Why are you doing this on their behalf?
-> 
-> (I'm happy to catch folks up to speed on using `b4` to send patches:
-> https://b4.docs.kernel.org/en/latest/contributor/overview.html#what-is-the-b4-contributor-workflow)
+> Signed-off-by: Todd Vierling <todd.vierling@oracle.com>
+> Signed-off-by: Srinivas Eeda <srinivas.eeda@oracle.com>
+> ---
+> v1 -> v2: got Todd's signed-off-by
 
-Note, anyone who is listed on this list had better be able to send
-email, and be a part of the kernel community in general, otherwise it's
-kind of pointless.
+{sigh}
+
+Please do this properly, this patch is obviously not correct.  You need
+to have someone who is an experienced member of the Linux kernel
+community to be on this list.  I'll just submit a patch now to drop
+Konrad's name here, until you all can find another sucker^Wdeveloper who
+is willing to take up the role.
 
 thanks,
 
