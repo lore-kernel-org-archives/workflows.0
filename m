@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796637936;
-	b=Sb6hSW2mcOMVD+JSz1lPGb5930MYrIamoJ5nwwQX9WNaxvskYioLKLlGLSLi+610M9Ao
-	 3LCbokqzbDUnv18iAqwianwalQvK8JnZ02NwDjfIDk7Euwy3i6NxgHzU7sSaPBZzWjzBn
-	 tijSxSaynNxQJJVt5h3cWxZoBQ46HRMAvH41yx4DkgyJ24/bXy1BStrXfxknqP/Vf7TlM
-	 nWG0emeN32YSIw9vkV5OpBoSdvYnDUsa7CAXjCeMzykveUDS5WfizH9/UQGqkxPtUQgeM
-	 LJAGyPCNXmhGqtBYcF7K+Aqg+3OwRfyE0hZAiETUy1eqhGxx1et4OEkCXiPYPQiprpg==
+	b=o2LiHy7gOOOIqz9fdcfJLokAzaoZiVcu1Zz9xN4TLEh7bCEHyQPE7VaWpuM4aMul7hO1
+	 vcG9YsPt7z0olzMKuNhvuLEybSjt75KZN5yKYzLwWFtxVVBPA1feWQlb/yXrSxObvQXAR
+	 w5nju0W1ftnIxvkaYDI5GEMNKSj0TgiMXsRAEy5+VdHyez0H6gHBJ7wEF1bwFV1ZzYLxC
+	 ul2WJrXY9gHvL5P5T9BwJ8dll7+IkxtbhdoX/lXXmEJaDQQyMG8ELf4PE2Onj6+Y+pg+q
+	 ZS+pHv6Xcrp2KkAB4KeJ/67NF57R4clv+XVsa32VStsfzcu6xV6mdAOmVArrYymawWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796637936;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Lu+cC2vgmxuyDtEtWQfgDtlFAB3CTYpyz5V1ip2v+a8=;
-	b=IXjp7G2yhyc3rtUoEBfdG7P/1i9kwMfUhuj7VuIkIDfconSHTKsSBGpmEyc0NmEAIoyn
-	 NMcbd2J7gsfwSNsxPnQOWkSkAql70CgwSR9J0E/8HmaX2lnZ4IA8UVBwyWzri/WieN8V+
-	 FL3PJUXQVhnntEGg0WGUDBsiJ0PM5KB92lnKK7Et9WQIrZDZ2y8N8ql/nFGZd1V4C5wTv
-	 OCgOK6oiDbj7L43K5Eo0EJ5+FTZ2Tj4ubD8uCPbxVIEDB7TTjYOd8Jg84zhzGmVGD5pXr
-	 QQQpNCoL/RXZ6DHX6UbqrVyD1OPQ1CNcuSi+Rf4E6sq/mgLjbkzJ3WCRJvEYg6U92zQ==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vheKQ/kYjY/IKlch+HC3LjG77/YdkXYeoXlGrY81wkI=;
+	b=Whj8CDYQossGZPqme/xTwa+vmQLMa8Xz0F8f+nIkGsZPdJ3h8sJhGTxfn3S/UU2RhHAM
+	 h6cl89D+nahYsfLUjHF1Dh9a/Ot8lzc77PlGtDkaSW8tVWG2kYcZvhWkLIH9hXb4fbGXa
+	 PMmrWvXaY1CGThB3WWJ4ccCZpwYQXQmAwWIaCdV0wsaKtrrHtnWGWC+oDHmYr6OYCNoso
+	 +mn24wD1pU93057zRLMMVn4oxGBFk6Y7sdI54b/mIKhH92eldNXMKkGCo43jXEIQDlXGD
+	 0B3LJ5Wa1717HxmGdA6XMBkhaSgLPj5YhLDVy3MAe18ZGcLMTCa2dSbo67LRPElpa8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itSMyyyK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pa1i++yg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D1D606A330;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D67606A333;
 	Mon,  7 Dec 2026 10:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=itSMyyyK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10EF21F00A13;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pa1i++yg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 103501F00A12;
 	Mon,  7 Dec 2026 10:05:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796637936;
-	bh=Lu+cC2vgmxuyDtEtWQfgDtlFAB3CTYpyz5V1ip2v+a8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=itSMyyyKYT4Sem+RQQuiWpGQFYbJqBrwpicauRoxFiuj2npS8jYc3M0k90kFf9Us/
-	 /JWo0g4ma9626H3EBzm8zJ/+f1HOpcNXirNyoXgsuk/LVFsyejEvoSnJx8Tlw/BOk8
-	 CI9Vjg6cvT3dRS+DD6iGdF/ZfqbBVvjiNLausKByXxMJbcYNtlI+wdegv4gQPnZyV0
-	 JxoKQb9N9WXXRo1h2FwrrpVHxezRTEdnoxP+72C5/7WUeZv6VjV9N4WW3/T4kyzxRr
-	 6ZRMgRKeMVg/bxUugee0+ZE906ocl6He/cNS3n7l5U05M7z8ohmJqFo9RCvfaROSDb
-	 Qq1IObY+eXRzw==
+	bh=vheKQ/kYjY/IKlch+HC3LjG77/YdkXYeoXlGrY81wkI=;
+	h=From:To:Cc:Subject:Date;
+	b=Pa1i++yghNKqPgPNWSzQF4RDfbGAjZXqz/eXWEOMp9Sc3L9LPaXvW0zR5e+sJMQFo
+	 dxtCZiPPhDfmdJ57wdOaoRA2ziZXbc+A+s28uxWlZUzstV4RMxsQy2xjIoffpCuZVm
+	 f+jWAz+PCulmwuvc2PmxJbcYAAn4rBcpH6aqGfgz5X3JxL1shGaM3grl9ZrSrf7AIj
+	 TExu0CHq09ciFRTTo5lyRdlT6OkXRDtcY/mirOl6Uw0LAe/FgOBEpT24Hf0JN6KUp1
+	 udJO4FaHEGFpbeKEOu9rhECbc9n++1L4wMX5ztcLomwzylkaUYKTAR2Soasi/zp1mS
+	 YW4312a99cqog==
 Received: from johan by xi.lan with local (Exim 4.100.2)
 	(envelope-from <johan@kernel.org>)
-	id 1xaVbB-00000007IwP-3b3p;
+	id 1xaVbB-00000007IwE-3FFU;
 	Mon, 07 Dec 2026 11:05:33 +0100
 From: Johan Hovold <johan@kernel.org>
 To: Security Officers <security@kernel.org>,
@@ -52,12 +51,10 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>,
 	workflows@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 5/6] docs: threat-model: drop stray "any"
-Date: Mon,  7 Dec 2026 11:02:21 +0100
-Message-ID: <20261207100222.1740894-6-johan@kernel.org>
+Subject: [PATCH 0/6] docs: security-bugs: fixes and cleanups
+Date: Mon,  7 Dec 2026 11:02:16 +0100
+Message-ID: <20261207100222.1740894-1-johan@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207100222.1740894-1-johan@kernel.org>
-References: <20261207100222.1740894-1-johan@kernel.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -69,30 +66,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Drop the stray "any" from "and generally [any] using any subsystem
-marked as experimental...".
+Here are some language fixes and cleanups for security-bugs.rst and
+threat-model.rst.
 
-Signed-off-by: Johan Hovold <johan@kernel.org>
----
- Documentation/process/threat-model.rst | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Johan
 
-diff --git a/Documentation/process/threat-model.rst b/Documentation/process/threat-model.rst
-index 1690cc2314b1..109af668555f 100644
---- a/Documentation/process/threat-model.rst
-+++ b/Documentation/process/threat-model.rst
-@@ -146,9 +146,8 @@ The following classes of problems are not considered vulnerabilities:
-   * issues affecting drivers exposed under CONFIG_STAGING, as well as features
-     marked EXPERIMENTAL in the configuration.
- 
--  * loading of explicitly insecure/broken/staging modules, and generally any
--    using any subsystem marked as experimental or not intended for production
--    use.
-+  * loading of explicitly insecure/broken/staging modules, and generally using
-+    any subsystem marked as experimental or not intended for production use.
- 
-   * running out-of-tree modules or unofficial kernel forks; these should be
-     reported to the relevant vendor.
+
+Johan Hovold (6):
+  docs: security-bugs: use "CC" as verb
+  docs: security-bugs: clean up use of "e.g." and "etc."
+  docs: threat-model: fix CAP_NET_ADMIN conjunctions
+  docs: threat-model: fix "process" typo
+  docs: threat-model: drop stray "any"
+  docs: threat-model: clean up use of "e.g." and "etc."
+
+ Documentation/process/security-bugs.rst | 26 ++++++++++++-------------
+ Documentation/process/threat-model.rst  | 25 ++++++++++++------------
+ 2 files changed, 25 insertions(+), 26 deletions(-)
+
 -- 
 2.56.1
 
