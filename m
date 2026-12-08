@@ -1,56 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723972;
-	b=RCqKhqL6SNDyPj+vL0wsYdtYwFjg1PfL/UskYMuKrdGC80KEc14hI/hP+q1qPUaD5NqS
-	 H4TMx08YWs2ACrLyRgEiDrXIdvH22lvtusyq1Ze3A4sRV7/TeoMi7HqXkmiS+GTNSQGLn
-	 zLxm2eMnKllckGnXYPKftlNnyp51bVv2/nGfHNXZNz1gtqn03efOFxh2ybs7b7lwqeGxS
-	 LOn+aUcGAmvLUgnGDTVvUUuvkIo/9R3s3Ib4QcuUU/muaQaQ7uWn5NaTfVsWoInYRtNc+
-	 rx3vlhZcEChTXEEZTYQa/Ghiru3Loaygt3pEtXkmhD1ZwAywo4gq1hk+J88FNPUs3vw==
+	t=1796740638;
+	b=Uui+HetnCQ1G/fWZSE1NwSz/9V5U6MoHQrRaPYneDC+Wp3tO2Gu7kWkWcygrEeO7shm5
+	 FGs8ULYjqVFHSAyRzeeO292u4EFHrSLUjQh+p75+lPSLW8ofi7D+R5ksbgVKEQ5+TxgFm
+	 kqfbuJDViXx3n28RSXZCaKJErWczcshMasBqpy3ng/SiYGHMNu1m4IdDPwjzuxOD7CyjS
+	 iGDbKY7UfJcjBBRh5NZGq9uFMs11VLeGqDMiQs81WelwsYL1M4DGPX9gHlc09WA4fuL2P
+	 /2Qs70mFgjfJ3LsgXlTVo0uIP9MILhM2ReORCkDKlAJbaKfIIwZbxNcsSZ9S8ckdnSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723972;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F1MpVEYnMPcqLkBReXzct6gGH95F/o1jioEe2MJfXD8=;
-	b=dJuV6zZWQDBTf4EaGGpT0E2L7kH1tsXYFNgls9l6Q0KuBfePiumLWpYC/GfjE82bdMh1
-	 EF9nbNy+21HIanpilQ4bmHsa4MkECDDuvf2s+72dWBk9USi20yfGKfDnCSeipktATnq40
-	 Fypun5zSNgL+lnXgr2pgRuqfwSHHxg2m0x+uaPxOZfKk+ApTyYmMGlWpYF68dn8SQ4rVd
-	 JRSpv5uyHLj4Dk94oEG59PdTEKFKesopgruPTC3lvX05xnr8pcQ81CnoyYCMtl2Wqu5kN
-	 Q6TFy22E1hxgMkFbxi2gtZTt3OPrJkIn2wRaYI05Aj/sqUC+iw8FZVMsWWjgTkZu2OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740638;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
+	b=MCoq6yqsmtKtuJcFpxHN32mrLRGfhVZ487IoZZQ6cL1/eskeGFiEwrHIbm/YnWcwNG0j
+	 NedX+PZQvMViIak2tE8hZm45JwBD6hHSCrT4vAiTOVouqexTxDeESdsoWTXtpDdSrODx1
+	 UVmb14BKUrXiNmT4NaNA3db8gZb31e2ohIfsZKJIRTjvVlnorp4VgVugZFJN8fXGya354
+	 /NqzGFr1AAKtLh+kW38A96bCNXP4U67j/GuUdkPGh0A1CkQiQY2ZNMjYP4UCWCb/3y1T/
+	 UR9ne7ID7Z+jKQNwp17ylCIWcmEDsdww5dj18/hbusoLdN4C7KMKFIeY4HPbEkM6TGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSyOGctB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69CF8606A32D;
-	Tue,  8 Dec 2026 09:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43124606A333;
+	Tue,  8 Dec 2026 14:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSyOGctB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4587B1F00A06;
-	Tue,  8 Dec 2026 09:59:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796723971;
-	bh=F1MpVEYnMPcqLkBReXzct6gGH95F/o1jioEe2MJfXD8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cSyOGctBr+ZnI0kBidHYRTiEvGQ8Q4hx+6jOzKNDFgShfi/AoTKvl8w7OyeIAguPL
-	 VUy/dtp8IEndDLmJU4Tc3bnP2C/Xl/sOKMDM06u8kL+p2HdU+A3IV6BBQv/U3dndHk
-	 XluA0zGts6MeUfzjP04v0Wh+yGiYyI6UusDKHnDBPyfl48tXkaubDsS1hX4p6aJEej
-	 pp+9O+7FaPHMBYb/cy27wys3+LovZCenj6gHDoz7JPoVv8qUASVw2yqqYiJt3OpkvT
-	 Chm6vPiYgDwwUjziBsu8GrnP9In7IvbVPPpLbuA5rWy1+3QICm8nBlWXvy2Pi1FiMm
-	 wORZ9VbxYHZug==
-Date: Tue, 8 Dec 2026 09:59:25 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org, arighi@nvidia.com, 
-	rostedt@goodmis.org, tj@kernel.org, konstantin@linuxfoundation.org, 
-	laurent.pinchart@ideasonboard.com, kernel-team@meta.com
-Subject: Re: [PATCH 0/2] docs: coding-assistants: Tell assistants to search
- the lists for an earlier fix
-Message-ID: <axfU7cvtk5nqHd0r@gremlin>
-References: <cover.1796704776.git.chris@chrisdown.name>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9XVYyFY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3B01F0092B;
+	Tue,  8 Dec 2026 14:37:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796740637;
+	bh=Cq3jLZ5dbVQ2JgYp0iGAnilgx2cUCe2DyjSa8+fduVQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Z9XVYyFY+zl7KAUH/MJ7JTiTK9R6W0HQTTx9hszgUtmFyw14fTERqJt8uIVm+2Vga
+	 TKUxDCr+r1IJjra3s3CGbED+QCmejqo3/3rn9FsGyf/zXPgrDaF1NTIc+ENChuJ/yz
+	 MmcdjhUTQMgB5KF/FHlawKIS6HSo2P88uM9D2OSU=
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -60,43 +46,106 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796704776.git.chris@chrisdown.name>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/2] docs: coding-assistants: Tell assistants to search
+ the lists for an earlier fix
+From: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org, 
+ arighi@nvidia.com, rostedt@goodmis.org, tj@kernel.org, 
+ konstantin@linuxfoundation.org, ljs@kernel.org, 
+ laurent.pinchart@ideasonboard.com, kernel-team@meta.com
+In-Reply-To: <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
+References: <cover.1796704776.git.chris@chrisdown.name>
+ <f538b63fff4c976a2d33d35d9986743e21568d6e.1796704776.git.chris@chrisdown.name>
+Date: Tue, 08 Dec 2026 14:37:09 +0000
+Message-Id: <179674062993.79773.12632156565287114476.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3696;
+ i=konstantin@linuxfoundation.org; h=from:subject:message-id;
+ bh=Tb1AhASkpiVzf8+HYtzma7IZalLTHp0Dfri1t2kNT2E=;
+ b=owGbwMvMwCW27YjM47CUmTmMp9WSGLIlxCQKknzXPzukFHTiCa/9zs2X924888F6/zv29SZHV
+ zR/W/hMtqOUhUGMi0FWTJGlbF/spqDChx5y6T2mMHNYmUCGMHBxCsBELoQx/C9M17r1/Q0fkzvv
+ V8WKjHe3vwQvMTxz35Wv5E4ZV9MqgX8M//S+3eaoPLh65zGBrcXHr1vJCF6xm/jFvK239VJRh01
+ BJQMA
+X-Developer-Key: i=konstantin@linuxfoundation.org; a=openpgp;
+ fpr=DE0E66E32F1FDD0902666B96E63EDCA9329DD07E
 
-On Mon, Dec 07, 2026 at 08:41:40PM -0800, Chris Down wrote:
-> coding-assistants.rst currently does not tell an assistant to check whether
-> a fix has already been posted, and thus an assistant that follows it can
-> end up writing a fix that is already on the list. That happened recently
-> with a sched_ext fix, which was applied and then had to be promptly backed
-> out [0].
+> This would have helped recently with a sched_ext fix [0]. In that case,
+> the LLM checked that v7.4-rc5 still had the bug, wrote a reproducer and
+> fix, and the patch was applied shortly minutes after it was posted.
+> Unfortunately it then was backed out shortly afterwards because a fix
+> for the same bug had been on the list since May and was acked in June
+> [1].
+> 
+> Obviously this isn't really deterministic, but in my tests with a few
+> existing pending patches that aren't in the tree, this does seem to
+> cause Claude Code to notice that it is doing work that's already on the
+> list.
+> 
+> Link: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home [0]
+> Link: https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com [1]
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  Documentation/process/coding-assistants.rst | 9 +++++++++
+>  1 file changed, 9 insertions(+)
 >
-> Patch 1 changes the procedure's steps to "#." so that Sphinx numbers them.
-> Without it, adding a step means renumbering every step after it, which
-> buries the actual change in the diff. The rendered page doesn't change. If
-> you don't like this for some reason, let me know and I can drop this patch.
->
-> Patch 2 is the real patch to tell the assistant to check for prior art.
->
-> [0]: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home
->
-> Chris Down (2):
->   docs: coding-assistants: Let Sphinx number the bug procedure's steps
->   docs: coding-assistants: Tell assistants to search the lists for an
->     earlier fix
->
->  Documentation/process/coding-assistants.rst | 27 ++++++++++++++-------
->  1 file changed, 18 insertions(+), 9 deletions(-)
->
->
-> base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
-> --
-> 2.56.1
->
+> diff --git a/Documentation/process/coding-assistants.rst b/Documentation/process/coding-assistants.rst
+> index 562ebf3114da..95ee1d7a1a30 100644
+> --- a/Documentation/process/coding-assistants.rst
+> +++ b/Documentation/process/coding-assistants.rst
+> @@ -54,6 +54,15 @@ these steps:
+>     attempting to create a reproducer to demonstrate it. Lacking it may cause
+>     the report to be ignored, as many unverified bug reports sent to maintainers
+>     happen to be invalid. Stop here if it finally looks wrong.
+> +#. Before writing a fix, search the mailing list archives for an earlier
+> +   report or fix of the same bug. This is important, because patches that were
+> +   posted but not merged do not show in the git tree. You can use
+> +   ``lei q -I https://lore.kernel.org/all/`` to search for them, and use
+> +   ``b4 mbox`` to fetch a thread. Search for the names of the functions
 
-All seems sensible to me, so for whole series:
+I think `lei` is unlikely to be installed locally, so I would replace
+`lei q` with a curl call:
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+    #. Before writing a fix, search the mailing list archives for an earlier
+       report or fix of the same bug. This is important, because patches that were
+       posted but not merged do not show in the git tree. You can use:
 
---
-Cheers, Lorenzo
+       curl -sG -A 'coding-assistant/1.0' https://lore.kernel.org/all/ \
+            --data-urlencode 'q=QUERY'
+
+       which returns a short list of matching messages. Keep the ``-A`` option:
+       lore.kernel.org may refuse search requests that use curl's default
+       User-Agent. Combine these search terms:
+
+       - ``dfn:path/to/file.c``: patches that touch a file
+       - ``dfhh:function_name``: patches that change a function
+       - ``abcdef123456*``: the start of the ID of the commit that introduced
+         the bug, as used in Fixes: tags (keep the ``*``, because tags may use
+         more than 12 characters)
+       - ``d:YYYYMMDD..``: skip messages older than this date
+
+We should also instruct the agent to use --minimize with the b4 call,
+because that will help significantly reduce the amount of the model
+context the mbox will consume:
+
+       To read a thread from the results, use ``b4 mbox --minimize -o- MESSAGE-ID``.
+       If b4 is not available, fetch the whole thread as an mbox directly::
+
+       curl -s -A 'coding-assistant/1.0' \
+            https://lore.kernel.org/all/MESSAGE-ID/t.mbox.gz | zcat
+
+       or a single message from ``https://lore.kernel.org/all/MESSAGE-ID/raw``.
+       MESSAGE-ID is written without the angle brackets.
+
+       If an earlier report or fix exists, stop here and tell the user about
+       it. If the archives could not be searched, say so explicitly.
+
+-K
+
+-- 
+Konstantin Ryabitsev <konstantin@linuxfoundation.org>
