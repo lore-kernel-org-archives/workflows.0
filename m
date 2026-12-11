@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797000324;
-	b=B7tFiU1YN8990lt+Dr24NuHQJcfo8hKzNBZTSeSswXs0iCZroDWSUSwM7Nt9iK87o20y
-	 7xatoMTxrI44hgUit3hNCjA/fvLuL/vcOOH7lIvV1ZHs7CLWnezzpksvczC5Oh7xKF7cL
-	 aanD2sVksNZH6uFPsJv24DLrl6e2C6B9j8Ud3bdaNtQDA4/9/Lo2UTZkquWi5dg6n61Xe
-	 RVGQbe+WoMD8wHZwYI5bbS5GtTfVyOMMgJmATNa+Ac1atKhXtzMLSG1uWfLZEZS3+Srv+
-	 yDFMA1XsILLjHmAYFrci2RTuQPKRT3v9ShGJOlb8nb7kDxByxDga6bXNGp1Cp6M49nA==
+	t=1797001710;
+	b=jSMFHyntAVYR2a0gjmFM1AbuGR+HBuROAw50NKz/eZpsPnV8aYNQ5gm1XXFfJE4a4XXj
+	 oR0GaOmTo/Lc3ftPRpVcAKlYPeaFjvliod88bJy7SKu8RjfFagQbilsvn1lpiIY+cmZek
+	 sK/sqwLuAs2W4hdFYHIUKCsktiQ7N2vXB5YiXPiho4vDI1l8ypAqq9EjX3V6wyhRu5rOf
+	 mfTEowmp5k7qGWIzWox8cQR5dPVnTJA6vGfq6h3KHCkxhDMcGmm0WdzAvKtQz7Dr0LO6H
+	 Rk8QhjzhYz8g4KSPeshe/5tweQzEZ74JMOKf3V5nYvyMYG3/B2ltd8EH5NKydxnVm8g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001710;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-	b=AKdx0lPPeJb40+Zl40IWFLBDSRGDtL0FloGD7aBPj29XiNSm9tE2QlDuCenQVTWRLzO/
-	 p4Bc7ATKB5GjwCdSPrGhDLf95kNDWjSaopdNegjH89KJxAYijjGIXnapirLGCXuhFlk1g
-	 dpRqXp9B8G18i3XVbXg2d3yxLMi+Z21hqWeqfNNj6tYo4pont9z+wi19XdxFhDIDFh9mw
-	 fiVA3E7VsnMVEHf/WhLx/cF1+NRcwh1+u/f60fQD6UHS/cCr10K/7YN4CyWvgnHdt73Kh
-	 rZV/Xqykc0QCZVZkmRUkaKxrZDY4wVVLvRN9oH/OVPPFruy+LyA5BAUgUj03HbucQGA==
+	bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+	b=YIuxrGjooG/HBmwtXuXnMbV7Q+4XzQSDydXyFvYI/N3zEzmChwG2V5aDDwIt0iZ2QmAV
+	 grYCvXutu8nkgA6Rv1vFPiNmMXI4+dz/5hfiBaOu7xQFKv75M7a2hu+BJxjyflqYyD/OZ
+	 rf/0XjxykSSfMsDVIHwZf+MdqpGdvVLym9qJueFJX9LW0Q5hxgGVOd4u3GSpfyGk/JoNg
+	 IE8pj15AFmEu8+tcoTXNx7Tt5WoZisLJNcaoqrpDCpJF65P2Bk8t0t0/op1rS5trKV6MC
+	 A3GjzoEAdI0M6iB5ffY1pEf0qoBpBgLKF8LkV+heUlLMgqqQQnMwR1L+9Wdl997eyHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VHIOyF4h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MkAlORkP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E68606A32E
-	for <workflows@vger.kernel.org>; Fri, 11 Dec 2026 14:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E68606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40ADD606A31D
+	for <workflows@vger.kernel.org>; Fri, 11 Dec 2026 15:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40ADD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VHIOyF4h
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-18818daa3e7so335701c88.0
-        for <workflows@vger.kernel.org>; Fri, 11 Dec 2026 06:45:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797000323; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MkAlORkP
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b589050416so1660998c88.0
+        for <workflows@vger.kernel.org>; Fri, 11 Dec 2026 07:08:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797001709; cv=none;
         d=google.com; s=arc-20260327;
-        b=XBruGlFo5NFJfIeBpwSOLd4guWLeHfw9NZ+j+iGVz7/5lpE5kP9Ja469RTiLVYG7Ke
-         mbVyTnf4iPII9CST6Y/taKIRvjAmPWb885/liDRWujqc6b/FSzKDSuiaDD6jXee8eQRj
-         vo1VGdxB9DjvGqdrfxML5yrD2Z/Ki3oCfoAUMIlBG46LymbrT3uq7eOsCyALvhpyNQ6J
-         7vlnLYkgRm9pO4yyLyuNTvBnUJ/BkagdsmkNlBYMI/eN/DC2bzIcDv0ntCtAWXeAIKU2
-         qTwE+psTd1WDZp2aWHEMM9EX3JEJCd0Ba9YAr66fx0jUkwfGfBdYi6U9WOo0Mpe4sSqk
-         ODXw==
+        b=hEXPHH10FZF4fQuzrGne0wD4R5mxCF5iiGKAmk3TcV7HF33QX4jHT6fuL8yKMkY4Pc
+         6ez7mxjkKJNpZezSUH++JrKgLu7JzBZGuJTxVRA4KMIpsHq8oSIa8rulLtDFxguifZfA
+         YIavZzNPLGn1ebEjjYxaCbiopC7jd1YGGuQDz0qHwUayPzeXXO4xwb/CMagIpFCS42Pc
+         wYZHXrdViPwxu5pQp1JA31f+kDfQxr0vbAaOz1EtwacXJ/TSZC/kiqE1HKaOyFt9E6xu
+         Lx+ij1in8SWhr++xWwpssnZmWz6XIcPeRiZrEmCsz9F2uWXkS4FghMfVrKuALAaYlb4u
+         ZBiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-        fh=fTL7LssIfU1MDMk9Taa0Q1q3W7HZ/JqJeo7E2OwyvB8=;
-        b=DtUpQpO9DXKiJVwGs0SdVlyv6JJZTO1ayjbsSUDhrRzFnOEgzU4yk5Y6dt/8Id9LbK
-         nlF2DWazw6jVua5gJ+PNXtXO9wIkxskbrC/CXOt3fj+BK4Dh3xkLEeAYvwGy72Zv0YtB
-         1LFHLh/6M+bifpmNNk6ELcGwwxyP6Z+0+77NB3hGEzWO6anDQ/8eJExExAuu6CCf07jZ
-         csNRdzSc26OJkFZVhV9SAFiraGZf67zdJYKnBxLYEtvfj/+0i8y7p2ZfUeAqMSzdpkUg
-         5gLxosmARLNPHOknMqfV7WAYkhbQZUqK8n7taKCgyvMSmdeK2zQypsUejp0/jl4Od9Pi
-         kiGA==;
+        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+        fh=DLU4/y+uS7RhqRNyMMjGEAbiG8dK7l7m0QeS9UC4C88=;
+        b=k0oJ6MadTluey7OveOONCK3lTaRGNMnzNjVuCmSNbgl5jE3S3ucbdXlLbvyV8FFrHZ
+         sD9Pw+LH9k2duyhxxZXjbDUh8kAnTCowzn2+U7VS0lot1cmFFkYU1xt6Zj7s8h9HTumM
+         qDAJdahWPWrg99HgaCTx66+w3dOQ/YthR6wWfiKdpDuNIQ7lHas521zW9xfJ8mpb/0PJ
+         3MzSXvH+HGXSrOpixhXg5CXs6RA3Hqm0/u96xJLtrxhabLPvPyUcOgaK/a7UzEgx6ekV
+         qjnc1NOpu4KrlpT4F9lhjpfOuHGCVh5tZoaegRbok1i/UgkOX2YpOQ/Q3pijL5P/bh2f
+         8raQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797000323; x=1797605123; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797001709; x=1797606509; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-        b=VHIOyF4hgmCo34XUZ7skzGvLrpCMOyEUJKDgnCyBtvT22Bd6RzDxlFy+zZ9+e0UF55
-         PtcthLoXyx5lL77UbvPwVxVkHm/jmZhCAc8Znwyv77axSvpS46fguY+QtrrshxEBvp9l
-         tGeEWjSp8YVgjPYyaPNoj7tEbGb1VqMoHJSJb74IqSgMbo/Yd8KC6wFHgcKLzQpu49vv
-         mSD+30GY8wGBMiCxBCrVwaXOPqHLf8j3V07DCLe6UqZh4991C0vwCwR6lkY6snpBpDiA
-         U7OIzp+nq/AgLmyQamuorxsarrHErYSlVMOzfX9FBErKiXZParK1ZeizdHxTu+qz40iv
-         kKXg==
+        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+        b=MkAlORkPoKmDZ4C51K/oURutDv8F/v/7/bSFioSvgaWwlBjzbpaFFEUO42jyYbp9bF
+         AFxU/CFzdTduIMI77djpwsNcFCY9cQuacUOR8DIPskAsa9XiwPxcVvcmqtS4insQrZXs
+         twIGDPvQ2St+570z6jhCYgEE0vH0NzZ/sMmj2Prqz7wao9wD+peuGzsMk7UJZQtptZSm
+         eEw3bZ/H9Uv7uEmuK5AfRQjWanMu93OJGPeEmAVbSb8D6wnlwfK9/dEuMWwtGA8SitJl
+         TKo2aysODf4RBMRurVa3PdcyzB7P19TFyq58oh+taFGThdCZ5lBGpmeVYbgMlokTnxNc
+         xtZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000323; x=1797605123;
+        d=1e100.net; s=20260707; t=1797001709; x=1797606509;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qGaW5jscAbi04URgGBRVJ3+orQjvr9KEHWX617XA1a8=;
-        b=X4GffR9TwEpmQeCX70iXKQPV9w//miamFulsvXd60xK0ITBKsL2stUFmmtrotbHj/4
-         xnaRowt0GwFDTv5NiCGweqgwzuzTdsXp1bNH56x+gh2BPug8z6/9r4DgcN9EfPR5Imep
-         IIfUqcU0Ak/3lBX5ldgV1+xh3Y/bCxB3+TrlJKIt9JjB4B+uD3fRPSdsSqpJplFmkh5V
-         0xcu1E2jeqMYAtCT+yVtTokBvOBc6FVJ5KRxiDfUfzjvn3jVIVHx7hT/rWpm7jsya93f
-         s4ouGcGdPBLARE5W4NFYrZmEL+/nPSLwEouRovxzDysJzJiwVUh1pqo0ygxuFN6uFPbr
-         AWdQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUdhIwEmI3BxH8oh+ti4n4InfUwpV95YKmGIpjpEo8O45ZoQq6Ypv44P042Qr8/1nMOxNGGOs5Nlc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8F0Jybg7a1TIErLB2UbfTD1IigDvI5DXvLVqeesmrMnlZmmUU
-	zecy0vdqhoPSEZfVVS6d7kbQZH3TMgmCsfKLEF7q1mQKKJyDwwCiDPBTsfHhaA6E8amXRzS52nD
-	IGDWbvgQ7zFaIvoU+5DRQtScdOkd1ELETiGR/E0Qd
-X-Gm-Gg: AZFdTZc+pcROHgJKyZC1PgSDkrFd5nFXCHWSu0alNDQo6UI+v3z5Jx6/MKxcw2HuVvB
-	N9JQEP+qMS8JQrARyir1sibVV/RS/NMztp0w2+wT3NB7AyMqdg8UQmqIvg+KHg90xO6SF4/2F0O
-	GaNNPjHiR1jTQCRJFr9bOSi6ahIpf3aR3ky3TQiS+wWt858upKVf6FwoaTqADWpb2TB+C+s/bQs
-	1khd0CqNDy/ru6CjdmY2MF/pAwFTHYZGkc4iLPippre7ckxbURuuIUPSHOf4cymDsY1UD6mv6Wc
-	7smh3/CgIJ2V1fobO8wKeJOuoVoaObFgnCh3OWYqF1sMdFNsjHhOoEg4X7TmS1CJ6nyUDVnIZpT
-	nKIFNkU4335pg0EKU6g2YFh4Uwp7dUTllr8/E1TxtUvQPlrSqCsT9wmW+Fzpc9CICJGlqBB8hx4
-	lxtcaAXOCfS/GT
-X-Received: by 2002:a05:7023:a56:20b0:1b6:1016:b3ed with SMTP id
- a92af1059eb24-1b618ea6e99mr1293967c88.14.1797000322106; Fri, 11 Dec 2026
- 06:45:22 -0800 (PST)
+        bh=wQE9hRL/2Mh50R2zLi3oz3VieHy6JQJs0q43HmACNc4=;
+        b=QlDD1ioxefR+RU/6K2DTJKfUryLnpbDNwbW4GE+A6X/nCrCNJCbafnlIo1Y03eMUC6
+         I11NaZQAkNu153rIutH/0HKqaAunSJncqCV78s9M5wG5RoDoI6B83DlHcYTZzP/XIffv
+         dtgq+UzIQLeJ7Ht29BQQFUP7UyDSZIMGh4xxgZTog79Rqkm6kNaLMBo9PzXcHoPRVXfM
+         HG9RE3gqv3H4IwOEcgoWxOH6imSsDNzbWV0lXZ9CAXCI0hMmoSkT9+sBKaTJZ3YpVmgQ
+         F8PB2iMuuPzuTxfgzSpubGNHKhniDdESrxt5CzGK+wwZD0im+led42P3zkUdJlNykLEH
+         PTXw==
+X-Forwarded-Encrypted: i=1; AL+hErEKL0wmxc8QitUVZGdN0+upocmWDtncX0NWFLdD9NZlQRt2RkW7VcXUHUwDirvjFSQHLeTdtbmB5Ag=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kCfRZ7UVDBuotiZdyrgWsd6txRbpvYIAzwYdYgPkZjdZNVkg3
+	/NEMk9yKu+2tkGgt8LwuPWDZrrCUFokbKyjtQmDvH7MnDcnJOZFfi76tg8zqxw+KirxWYb1A+tD
+	oIgZ63UJy89jU8t9TTcTy9BV1G/BvrLZK1Ivgecrq
+X-Gm-Gg: AZFdTZcitC3UOOSODP/h0xJF9h6q7Z/TvCfQHyHwTRhlgoghFxfoTDsOaP0KuKp0bnw
+	gP999gRNJkLjQ3mqtgowFbYUEZi9O907SVQR2bGiQxoS9IdLV/j5GNISzVGWlNPtx7yOtxfxbCe
+	LAGCkYFkUybdiP0al+ib/kAh18Rt2aFzesTI5M3FC1GrzHryuDDfKtqmEst5Wvt8gfgkBOK8zXG
+	pymSrudtGkntMmT4yowFq/SVhZ7L9NPPCowMZVjBgnfjR9DPJENGwFi+nS7cYOCMzGjCU/2yamS
+	VWwRmbUP+CzIZBPfYecgOyU+tf28//CZqQZTtM/YNwQgPFEZzc8DWffpTAvT0yeIMi+Wq0P9laE
+	17pw0UYmF7NPSFT+w++cehOjv9TrOVPv3LrAMC8umTO27sq+xKTE+MNkCi5QZ2nQWYRppnNHWZd
+	z+Useoc+p+4dsASQ==
+X-Received: by 2002:a05:701b:424f:20b0:189:d6bf:7eaa with SMTP id
+ a92af1059eb24-1b614ea1e45mr2595603c88.16.1797001708596; Fri, 11 Dec 2026
+ 07:08:28 -0800 (PST)
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -105,13 +105,14 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-7-songmuchun@bytedance.com>
-In-Reply-To: <20261119065812.89959-7-songmuchun@bytedance.com>
+References: <20261119065812.89959-1-songmuchun@bytedance.com> <20261119065812.89959-8-songmuchun@bytedance.com>
+In-Reply-To: <20261119065812.89959-8-songmuchun@bytedance.com>
 From: Alexander Potapenko <glider@google.com>
-Date: Fri, 11 Dec 2026 15:44:44 +0100
-X-Gm-Features: Aa3M54r5DUi902uqgSx-IQUn7pQVpJzg-7JPqxIj8xN2p4cU0yn7Qxxtn4_pKns
-Message-ID: <CAG_fn=WeLXXmzTs-mWBuZuZEHWhaz9fNCvNyw8PYPwxygHFr-Q@mail.gmail.com>
-Subject: Re: [PATCH v3 6/7] mm/page_ext: inline unchecked page extension lookup
+Date: Fri, 11 Dec 2026 16:07:51 +0100
+X-Gm-Features: Aa3M54rZ_1OoxIk9tHfX8pE5_d8JKnLLWeVFzYDyfsWKTtI8JLoBKj5QoEkCVfQ
+Message-ID: <CAG_fn=Waaf+z=CRWn_PRMtFEWzLBLX74qCq=ZXeCYsXPgP=g9w@mail.gmail.com>
+Subject: Re: [PATCH v3 7/7] kmsan: fix metadata loss during HugeTLB struct
+ page reinitialization
 To: Muchun Song <songmuchun@bytedance.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
 	Dmitry Vyukov <dvyukov@google.com>, Chris Down <chris@chrisdown.name>, 
@@ -133,41 +134,77 @@ Content-Transfer-Encoding: quoted-printable
 On Thu, Nov 19, 2026 at 8:01=E2=80=AFAM Muchun Song <songmuchun@bytedance.c=
 om> wrote:
 >
-> The KMSAN runtime needs an unchecked page extension lookup that can be
-> inlined into its uninstrumented compilation unit while page_ext.c remains
-> instrumented.
+> KMSAN stores each page's shadow and origin pointers in struct page.
+> Boot-time gigantic HugeTLB pages are reinitialized after
+> kmsan_init_shadow() installs these pointers, dropping the mappings and
+> leaving the allocated metadata pages unreachable.
 >
-> Provide an inline lookup for this use case while keeping the existing RCU
-> checks for other callers.
+> Move the pointers to page_ext, whose boot-time storage is available
+> before kmsan_init_shadow() and survives struct page reinitialization.
+> Use the inline unchecked lookup under notrace preemption so metadata
+> lookup cannot recurse through instrumented hooks.
 >
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
+> This shrinks struct page from 80 to 64 bytes on x86-64 KMSAN builds,
+> making its size a power of two and allowing HugeTLB Vmemmap Optimization
+> with KMSAN.
 
-Reviewed-by: Alexander Potapenko <glider@google.com>
+I haven't managed to reproduce it yet, but enabling HVO might break KMSAN.
+KMSAN assumes that every block returned by alloc_pages(order) has
+contiguous shadow and origin: kmsan_alloc_page() only looks up
+metadata for the first page and memsets PAGE_SIZE << order bytes from
+there.
 
-> +static __always_inline struct page_ext *__page_ext_lookup(unsigned long =
-pfn)
+HVO frees memblock-allocated boot vmemmap pages into the buddy
+allocator via free_reserved_page(). Their metadata comes from
+kmsan_init_alloc_meta_for_range() and is separate from the metadata of
+neighboring free memory, so if those pages merge across a
+memblock-reserved/free boundary into a higher-order block, a
+subsequent high-order allocation can overwrite unrelated memory past
+the end of shadow/origin.
 
-Can we document the preconditions for __page_ext_lookup() above?
-(pfn must be valid, we must hold an RCU read-side lock or disable
-preemption on !PREEMPT_RT)
+Can you please keep HVO disabled under CONFIG_KMSAN (e.g.
+!IS_ENABLED(CONFIG_KMSAN) in vmemmap-optimization.h or "depends on
+!KMSAN" in Kconfig), and drop the HVO sentence from the changelog and
+cover letter? Making KMSAN and HVO play together can be done as a
+separate series.
 
-Also, since this helper is only used by mm/page_ext.c and
-mm/kmsan/shadow.c, would it make sense to keep it in mm/internal.h?
-I have no strong preference.
+>
+> Fixes: fde1c4ecf916 ("mm: hugetlb: skip initialization of gigantic tail s=
+truct pages if freed by HVO")
 
-> +{
-> +       struct mem_section *section =3D __pfn_to_section(pfn);
-> +       struct page_ext *page_ext =3D READ_ONCE(section->page_ext);
-> +
-> +       /*
-> +        * The sanity checks the page allocator does upon freeing a page =
-can
-> +        * reach here before the page_ext arrays are allocated when feedi=
-ng a
-> +        * range of pages to the allocator for the first time during boot=
-up or
-> +        * memory hotplug.
+Will this work if other patches in the series do not have the Fixes: tag?
 
-Is the "before the page_ext arrays are allocated" part still valid?
+
+> diff --git a/Documentation/dev-tools/kmsan.rst b/Documentation/dev-tools/=
+kmsan.rst
+> index 0dc668b183f6..5330d21d141d 100644
+> --- a/Documentation/dev-tools/kmsan.rst
+> +++ b/Documentation/dev-tools/kmsan.rst
+> @@ -376,13 +376,11 @@ Metadata allocation
+>
+>  There are several places in the kernel for which the metadata is stored.
+>
+> -1. Each ``struct page`` instance contains two pointers to its shadow and
+> -origin pages::
+> +1. Each page frame has a corresponding ``struct page_metadata`` entry co=
+ntaining
+> +two pointers to its shadow and origin pages::
+
+Please mention somewhere that page_metadata is stored in page_ext.
+
+
+>         unsigned long *_pp =3D (void *)page;
+>
+> -        /* Check that struct page is either 56, 64, 72, 80, 88 or 96 byt=
+es */
+> +       /* Check that struct page is either 56, 64, 72 or 80 bytes */
+
+Nit: Should this go to the patch description?
+
+
+> +struct page_ext_operations kmsan_ops =3D {
+> +       .size   =3D sizeof(struct page_metadata),
+> +       .need   =3D need_page_metadata,
+> +};
+
+Nit: perhaps name it page_kmsan_ops to match other page_ext clients?
