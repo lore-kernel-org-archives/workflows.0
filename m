@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797057631;
-	b=vKP/9lXt4Mx58cX+zV/28uJwUlUavqvCdyrThd6XwQF3ZWiHMDqmFc1NEszuWMQIzP3P
-	 /wVMltshs7OsnQ7wCG72z3zs9/DhCrpLWOfwvBxaqqI1U8tKoiYNB2k1eU7/RCvnM5rbT
-	 0EUK1TqWZOFJdRe3jg5+68eGGL2glirj7Sm82nE2mFcTRNPLfMHXdAusyI11gavT0b6Ui
-	 3ClsvxNDi7ubSjRH8PpanYK9RH/WNID61LwFgXQBDDcOgerR7hnnRbOH21BY7w3bf+Gqy
-	 DDr11T4rr8UEiGHhECiRj9W/9d2UfMKXXmueuYZ2QGvoxNSwX9Xbc+27okscdSwtBOA==
+	t=1797058576;
+	b=49/x3SVf9k6VsP5FggVcjxVHkv3dfI7rnMr0vcguZKRzzt91Cas+/jEgGeU57z2cNf7z
+	 Jm9OVRa0q3O/k9CKm5R9O0tj8fpESGT0/P9oc9E0kp03C8S1srIgE06Xm1vS+1trgiCAg
+	 uxMCiKCB+Hw9fKhXt8VWNOR7kNTBG8jooNVWCIXGSnCuTlhXIGCJ5uovhyEjfqAqTMLB4
+	 tCPU+Em9G3FBT3GMjaf+q/kPNVRRY0sAfLapeix026e3LRWx7HgQ+e+nt7ZsWO3J1AayN
+	 LMwtXEr2S0hPYJRgEy4gttOvupTTe6K6kevICwmxy6ICVY7Vgfi+72GEiMAHxiQHp5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797057631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797058576;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=VkV0F58G8yPGNLbOIe3NEQ4BXGf2zS8xpLQBLk603HA=;
-	b=fvZ2LEyDmxBGId6xDdk1vWzmrvgUO9SBANl7FRpZQhpMy+dKdskofjd6rsDua8fhlBHD
-	 fjrzxU6Tu8nhc0h2KP+bj+Su0Yi3PVGOIZyKueZUAxy7qToSA3AZk2DEyhwrU7TtjvHtD
-	 yXZNHH3RS7U50vosUsCZRtCu2+SlZTBbEqL0p8HeELfYpx0GHZV/r2cXT2VFSh9sK4nXy
-	 PplDbJg5IkamBTN8aTfz8V0IIMXyQZgEjWbAKjb8VLA8DhL47Zd7ZncMnl87z6VOHWOYo
-	 wDxrulO4vEzFUno76sRy1Q+6Kzsb996Y3m/sH7IPSd1kgod7s4kMQlY8KGP5E8V4+Nw==
+	bh=lg135GLZDVhix4Lf8z3Z2vXVwmU7x45E6wV/ttqwaeE=;
+	b=4cvGue6/CfigPMWshBNIoZO4YTyb6HeRFaavHcoO7gKdyp9j3Tfv/SXci1glCH2CvXlQ
+	 Eee6wwPONIAPWReyv7IJiMKseOEDSNEdLSk5dnC2JASb7LB21bIR9qcS4HNjEyGRum6/t
+	 +O5mm0KqubnBpGBjYK0lJXaCXf3ShMkC5j2tvGoo69igL7bLoBecklRqLAfdKGgS7KYQK
+	 vkBpMKXJuEvzNspIX0Vj277Dj/VtsixtxyHa4VZZESE/t97MjJP5c19iJeKfCIjuseeXr
+	 pPQSgV/qTybXriZwwp0ySOtigu3XRNjZr4wF5QDsSZHSIEyKFPkVqZ62aBqh/ir+4jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LBL6Btkv;
-	arc=none smtp.remote-ip=95.215.58.24
-Received: from mta1.migadu.com (out-24.mta1.migadu.com [95.215.58.24])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UALsBf1n;
+	arc=none smtp.remote-ip=91.218.175.186
+Received: from mta0.migadu.com (out-186.mta0.migadu.com [91.218.175.186])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A705F606A325
-	for <workflows@vger.kernel.org>; Sat, 12 Dec 2026 06:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A705F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D57D606A31D
+	for <workflows@vger.kernel.org>; Sat, 12 Dec 2026 06:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D57D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LBL6Btkv
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UALsBf1n
 X-Envelope-To: workflows@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1uLgt0iuy9dk6zIfttigifBbrditvJpavju4s8PWACI=;
+DKIM-Signature: a=rsa-sha256; bh=GD++WwVGYw/+948jnZAJ+jUR10oikQlBzqqdprf8ZzI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797057628; v=1; x=1797662428;
- b=LBL6BtkvyU1jzKG4UW8vWGA9uxdayp9zDW2AfYzvBSWsDi2bFpHLCtDKV/83XFQFiH58bCx/
- EHqa2UTRtMpXJvXHaLHRadA4QCkAP0QEdZCllqmUs3IshckuwITNUDDu+KLDOQkH6IpvumQIp/2
- 9IqsJxZGxeM4qHOFdTgIMntA=
+ t=1797058573; v=1; x=1797663373;
+ b=UALsBf1nPIc0yFka9QgZczN9Au1IbYOxu5gTbTm2AeHGeZxjV8ZSIkNmfoERRViji7eFKSGm
+ Zt3wuuI2KfUVJoP6OWJEvXsu4OQnT8VkJCgVa4M4dIKDwRzDJUo2ZpANbIf73oPewuEQfHxdNKb
+ W6BxlFpBS3Fq8Zximn+/Zt+o=
 X-Envelope-To: workflows@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 92d3134f428f3533;
-	Sat, 12 Dec 2026 06:40:25 +0000
-X-Mizu-Trace-ID: 92d3134f428f3533
+Received: by smtp.migadu.com with ESMTPS id 409433ee95fdb656;
+	Sat, 12 Dec 2026 06:56:12 +0000
+X-Mizu-Trace-ID: 409433ee95fdb656
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
-	charset=utf-8
+	charset=us-ascii
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -58,11 +58,11 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 6/7] mm/page_ext: inline unchecked page extension
- lookup
+Subject: Re: [PATCH v3 5/7] mm/page_ext: allocate page extensions early for
+ SPARSEMEM
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <CAG_fn=WeLXXmzTs-mWBuZuZEHWhaz9fNCvNyw8PYPwxygHFr-Q@mail.gmail.com>
-Date: Sat, 12 Dec 2026 14:39:56 +0800
+In-Reply-To: <CAG_fn=XB=yx4R_Jj5b+MCWjpZUCizRddGKKo9wa2wGj9g58W7Q@mail.gmail.com>
+Date: Sat, 12 Dec 2026 14:55:51 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Muchun Song <songmuchun@bytedance.com>,
  Andrew Morton <akpm@linux-foundation.org>,
@@ -94,83 +94,102 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linux-kernel@vger.kernel.org,
  linux-mm@kvack.org
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <1BF8F53D-9BA7-4DCC-A165-0594E1F2CCE9@linux.dev>
+Message-Id: <316CDD17-C6D8-4152-81D1-E892563A39A1@linux.dev>
 References: <20261119065812.89959-1-songmuchun@bytedance.com>
- <20261119065812.89959-7-songmuchun@bytedance.com>
- <CAG_fn=WeLXXmzTs-mWBuZuZEHWhaz9fNCvNyw8PYPwxygHFr-Q@mail.gmail.com>
+ <20261119065812.89959-6-songmuchun@bytedance.com>
+ <CAG_fn=XB=yx4R_Jj5b+MCWjpZUCizRddGKKo9wa2wGj9g58W7Q@mail.gmail.com>
 To: Alexander Potapenko <glider@google.com>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-> On Dec 11, 2026, at 22:44, Alexander Potapenko <glider@google.com> =
+> On Dec 11, 2026, at 21:45, Alexander Potapenko <glider@google.com> =
 wrote:
 >=20
-> On Thu, Nov 19, 2026 at 8:01=E2=80=AFAM Muchun Song =
-<songmuchun@bytedance.com> wrote:
->>=20
->> The KMSAN runtime needs an unchecked page extension lookup that can =
-be
->> inlined into its uninstrumented compilation unit while page_ext.c =
-remains
->> instrumented.
->>=20
->> Provide an inline lookup for this use case while keeping the existing =
-RCU
->> checks for other callers.
->>=20
->> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
->> Reviewed-by: Chris Down <chris@chrisdown.name>
->> Tested-by: Chris Down <chris@chrisdown.name>
->=20
-> Reviewed-by: Alexander Potapenko <glider@google.com>
-
-Thanks.
-
->=20
->> +static __always_inline struct page_ext *__page_ext_lookup(unsigned =
-long pfn)
->=20
-> Can we document the preconditions for __page_ext_lookup() above?
-> (pfn must be valid, we must hold an RCU read-side lock or disable
-> preemption on !PREEMPT_RT)
+>> --- a/mm/mm_init.c
+>> +++ b/mm/mm_init.c
+>> @@ -2705,10 +2705,6 @@ void __init mm_core_init(void)
+>>        build_all_zonelists(NULL);
+>>        page_alloc_init_cpuhp();
+>>        alloc_tag_sec_init();
+>> -       /*
+>> -        * page_ext requires contiguous pages,
+>> -        * bigger than MAX_PAGE_ORDER unless SPARSEMEM.
+>> -        */
+> We probably need a comment here noting that page_ext_alloc() must run
+> before kmsan_init_shadow() and memblock_free_all()
+> Otherwise KMSAN will silently lose per-page metadata if someone
+> reorders this later.
 
 Will do.
 
 >=20
-> Also, since this helper is only used by mm/page_ext.c and
-> mm/kmsan/shadow.c, would it make sense to keep it in mm/internal.h?
-> I have no strong preference.
+> This patch also obsoletes some comments:
+> https://elixir.bootlin.com/linux/v7.3.4/source/mm/page_ext.c#L55
+> (boot-time SPARSEMEM page_ext is now allocated early, before
+> memblock_free_all())
+> =
+https://elixir.bootlin.com/linux/v7.3.4/source/include/linux/page_ext.h#L1=
+4
+> (@offset is now computed in page_ext_alloc())
+> https://elixir.bootlin.com/linux/v7.3.4/source/mm/mm_init.c#L2683
+> (page_ext_init() no longer allocates tables via vmalloc)
 
-We've been working on cleaning up the internal.h file lately because
-too many definitions from different modules keep getting moved into it.
-Given that, I'd rather hold off on making this change so we don't let
-it grow any further.
-
-I think we could clean this in the future. We can add an internal file
-specifically for page extension declarations, because I've noticed it's
-not just this one function that's only used by MM (e.g. =
-page_ext_alloc/init).
+I'll fix all the outdated comments here. Thanks for your report.
 
 >=20
->> +{
->> +       struct mem_section *section =3D __pfn_to_section(pfn);
->> +       struct page_ext *page_ext =3D READ_ONCE(section->page_ext);
+>=20
+>>=20
+>> -static void *__meminit alloc_page_ext(size_t size, int nid)
+>> +static __ref void *alloc_page_ext(size_t size, int nid)
+>> {
+>>        void *addr;
+>>=20
+>> +       if (!slab_is_available()) {
+>> +               addr =3D memblock_alloc_try_nid(size, PAGE_SIZE, =
+__pa(MAX_DMA_ADDRESS),
+>> +                                             =
+MEMBLOCK_ALLOC_ACCESSIBLE, nid);
+>=20
+> This now runs before kmemleak_init(), so MEMBLOCK_ALLOC_ACCESSIBLE
+> calls kmemleak_alloc_phys() for every 128 MiB section and takes an
+> entry from kmemleak's static mem_pool (default 16000 entries).
+>=20
+> On a machine with ~2 TiB of RAM, that is enough to exhaust the pool
+> and disable kmemleak permanently.
+
+Make sense.
+
+> I think we should use MEMBLOCK_ALLOC_NOLEAKTRACE here (matching
+> memmap_alloc() in mm/mm_init.c) and drop kmemleak_free_part_phys() in
+> free_page_ext().
+>=20
+>=20
+>> +               if (addr)
+>> +                       memmap_boot_pages_add(DIV_ROUND_UP(size, =
+PAGE_SIZE));
+>> +               return addr;
+>> +       }
 >> +
->> +       /*
->> +        * The sanity checks the page allocator does upon freeing a =
-page can
->> +        * reach here before the page_ext arrays are allocated when =
-feeding a
->> +        * range of pages to the allocator for the first time during =
-bootup or
->> +        * memory hotplug.
+>>        addr =3D vzalloc_node(size, nid);
+>>        if (addr)
+>>                memmap_pages_add(DIV_ROUND_UP(size, PAGE_SIZE));
+>> @@ -309,7 +305,7 @@ static int __meminit =
+init_section_page_ext(unsigned long pfn, int nid)
+>>        if (section->page_ext)
+>>                return 0;
+>>=20
+>> -       table_size =3D page_ext_size * PAGES_PER_SECTION;
+>> +       table_size =3D PAGE_ALIGN(page_ext_size * PAGES_PER_SECTION);
+>>        base =3D alloc_page_ext(table_size, nid);
 >=20
-> Is the "before the page_ext arrays are allocated" part still valid?
+> We are unconditionally calling kmemleak_not_leak(base) right below.
+> If we go with MEMBLOCK_ALLOC_NOLEAKTRACE above, we won't need it for
+> `base` allocated in alloc_page_ext() on the memblock_alloc_try_nid()
+> path - only on the vzalloc_node() path.
 
-The doc should be updated.
+This could simplify the code a bit.
 
 Thanks,
-Muhcun
-
+Muchun
 
