@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176545;
-	b=Hi4jmN7sBNc0q+Qkwys09OlVEB9NW+YGzT8zoN5Gp1LfrAC6XXwkCKlkkfMNCQJuX1gN
-	 2W6KR5xmJSnDPolj5h/RChiSbRBPnMkqewhaOlxdUI1ocr/iUdcYsA6eFFUYEIV9AEGOW
-	 YmUvpnfynE6SlBlcOEUvS5cFfCx72bbCZylqaU1k5KeQoTfH0Z2WpCDSsFKTsJgQbzORb
-	 6ukIs0ZG0k8Y9Cyy00zttelzizmo8NRPSuH4NVzIwEaW9RB4wnKg6k9eJOURzYxbqc5Q7
-	 QqoEERH9uubeNqgFKF7yo2xWTZo9syINkP7OkB4vREa0uGUbhZ24XWwrsjQG03HF8rg==
+	t=1797308784;
+	b=oWCrQP55WoKBGn9rG/GhMD4tCkNaPUDNZFn4jbhzXXh4PgFfzsIiW7vwQn2cpPyZAbgE
+	 W3dPCeXPmoFnBf5R7PNUX+LOIBL+Nb6CXg5/yDoaBYwDcbqWZ+lymdcWZKQ31qHDBxQcn
+	 Y05jaZ+Se+Fb4gWKxEftu4v5GQjyMj7Bu6cwgNRoh7qseQfL+cHP9z6/efHBI5ntCtLJ8
+	 h3Dhe64CJo2SHJORVbZXrWDXc/IkWxPFMD/vieUvyBMVXcou4Y9E0qrv84fhjnV8lJDQb
+	 1TNvAoKEgazAbeLyqKbYADGIyy9Wh9pXp74IwJN8gqYFd+35SelZanAyYfOr0nsmcWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZAGpqxddWUZPpzSrfvYVZ5VKz1y267SJ864sHDg8zRY=;
-	b=YBLWn2+qOKy8kZ4wvmH9cwmQkSHWtAOER7FqFEIuCmt+fAeyefslbuSimSwVoLLBTsRB
-	 a2Ucdf0VahLbZ4cHa6dPTXVlsKM4lCjRegQEgBalnwu0R4dUAoDcNQ+tBz5x7+KusrlvD
-	 sS1sv7WH3hEG895LTZlXoH0JNmbsv46hF6DffPaLoxcVu5HJp4TKE6wGCRc8NtSuJpIwu
-	 PGr/YIRG7456aPpHJ35/WWDCEfHxG5xBhprTz9Hs2ksYkbA0WN+grYHqEeMInRSnaM4w6
-	 AjYs61V2SZ3+yIoDXPeCENGNO9Nkl38D6tYgeP23NyYO/z9UOXAub68bsG09t/CuA6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308784;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UEiFGmLrgFDe7ORf7reYX72fOMgMEgK6ypeMNPK1sXo=;
+	b=kvhhwsd9PJ1JCzv2Ktfm8x93XFHXsbsQdxL4yHQG3nIigv16ibciMHtWubRhD1zeSYXx
+	 ec39IKew9NX92afujnDcBGu2hV9BGt+HR/j6L5Ja4yOsU9g7WwZtQkTRkSVBQ9msdC17t
+	 bEpLrnDX/DtKw7xkhPTUAXpUuHddaWW01VKvTOAZ0ORAXmSwxTZ8L74wmotA4Xmr5ztST
+	 kpBpcYct99qeRDIQvNXFwNtMO10ICmrjtwxdFM592e8oVJbQK7SWP5rIRNX5Jvc3YCb5h
+	 4JHBQ0ihPbfVSEbTIdg4GpiupHBYcO/JJXr3wdghAMTI6Tyxg6yGh87iHfgKVBQZo6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyH+izMY;
-	arc=none smtp.remote-ip=74.125.227.128
-Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbwwgVzE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54AD606A31D
-	for <workflows@vger.kernel.org>; Sun, 13 Dec 2026 15:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B54AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F190606A31D;
+	Tue, 15 Dec 2026 04:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyH+izMY
-Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b5aabaaf5cso820857a91.1
-        for <workflows@vger.kernel.org>; Sun, 13 Dec 2026 07:42:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797176544; x=1797781344; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZAGpqxddWUZPpzSrfvYVZ5VKz1y267SJ864sHDg8zRY=;
-        b=QyH+izMYDSF0DHDSlv5g4uJukGVrqc3sdBfyixvakaxmhHej2JwFFkgInv9iH0KDou
-         SpjvtFgqFrzwsU96M6HTJy3msoK8f9gpOABl2+dCan2MqZsw9aMJZLacOdukd9AF8UTk
-         c1T2ZZeMsFhwPI/blAyVHj96pEBEfl8moj6kght5y0wCpzFuRq7YJTj3ZmMRGIL5Jei4
-         35yWLGNOavV0yohngT+m3watzdNth/FZ8hZ8G4y8PMfXh9XUBdHi9S5Y/cSjAtGvL0M7
-         daOadywDV4T4QkcsmZmHX0poqlmmhe9tTl/3uNvLl+HQsAicYAcJmTwTPLgSAxTQwjy/
-         yIjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797176544; x=1797781344;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZAGpqxddWUZPpzSrfvYVZ5VKz1y267SJ864sHDg8zRY=;
-        b=iHDTG2hXDQ6U+wp+7S54O8hkv4ny5Xf1EFulECp/hT5tItmfcotRTDOrgpuzBtuXMb
-         9BMl3O3ZcCPpRQ2uniT1c1jhm2mEUAG17eHXd7YDWIEy4gEUGPRobmNfAZ5Z+1w6OW3X
-         JUgVI43Ty8Jysw/vUefBoxv6VUwKvMalHdGtxk4OXhmNPczTQBl2amDBN6ZibAB0o5eF
-         jPrhW1J+KSHJgzuKmzrYxu7UTUasLbpO8ZbzAHh3IU2zr29+TGdX5u1mRjkHypYDIoO2
-         nLZw2aIXGpgvp0R0fgg0rK5Br3i98Rg2ZV85GdQib6BZwlTujdJhYeQxNU+VC2dxKGln
-         FJUg==
-X-Forwarded-Encrypted: i=1; AL+hErGHVrNYFRT4ExH2UomfdL1a9i0R0yqxH8/AAQ3bve3qDHN1Wvdg7mu0EtpgJPs6cZ4ABMKSHh4W3f8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNTa9OolTCF8Vrhxzg/cpzzRWw+4VC3uLPq1fKAecOv/FZsr42
-	WKUKb+qEAD+Syl6JcyV4H4MHAU0ueX8WEU0duqzbNNmy4iES5xz6rmSl2gliwOdBL6yDcviTYW/
-	m5w==
-X-Gm-Gg: AZFdTZcP7gncv9kS188q5gwZNIJUAh6yxkiJlSMHTzhOrwytfq8AUQB0s4drwJBTiML
-	KH9kl2NuemdT0pxM9yRyUK6aMSqjprjkNIttaaCBmMtAGaUOqWcAJOZNQLzjW9q0xo+vEt45JW+
-	YY0u0+y++/2a5NuiO/tIEqIwYrNJK3H7LDWWbz/Os4fcslw00oYzM1OOgNpJxB6h3lWfv7EJDmh
-	9UTlTfaMY0o7mxzUFa94U37KrUxBcJ6dwczRHD8ORoSs2Tz6ZfjUrU7POHZ/BL7b9djmbLZYR1h
-	huMc77JKUXb2oZ3zjKZBp7ZyD9xG5hzOhETVfuQWnbqWDuxQxfXutpbuDbM7KibBdvqFAN1H3Bk
-	IPQthnVveLX91dVKgVQCdQCwqlkl35tPeSzbFZq5/zq+lCsbgGih8mi9AtdVVXhl2RESVSGOedB
-	evWgP/Re1eAcUkdllrj0UqoxkcEKoSybP/1+Ql8LjaOy6TK1HDxECBg7N7oQxIlcBa2DGmdFvWy
-	J0+m+4WDUfLYyb89GzMl2Sl0qCZ1UHD+rK+dX6BZCCZyHZ6oK9dbHbCc2pg2dfm0NaSGdq8LHcG
-	Iy1whRQOn1SINNTL3IwSAKiNzM5uMocFLDbkSvqLguSPoc2nHbQVSVOmW3reycLby2BT+ldd9WQ
-	bkjbE
-X-Received: by 2002:a17:90b:1b12:b0:3b3:afdc:2e5 with SMTP id 98e67ed59e1d1-3b8e069693emr2992465a91.30.1797176544038;
-        Sun, 13 Dec 2026 07:42:24 -0800 (PST)
-Received: from mac (ec2-54-46-109-165.ap-east-1.compute.amazonaws.com. [54.46.109.165])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm11046614a91.2.2026.12.13.07.42.19
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 07:42:23 -0800 (PST)
-From: mahuixin <enjoyyourlife615@gmail.com>
-To: shuah@kernel.org
-Cc: corbet@lwn.net,
-	rdunlap@infradead.org,
-	linux-kselftest@vger.kernel.org,
-	workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] kselftest: run tests when timeout lacks --foreground
-Date: Sun, 13 Dec 2026 23:42:09 +0800
-Message-ID: <20261213154209.56642-1-enjoyyourlife615@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbwwgVzE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1741F00936;
+	Tue, 15 Dec 2026 04:26:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797308784;
+	bh=UEiFGmLrgFDe7ORf7reYX72fOMgMEgK6ypeMNPK1sXo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mbwwgVzEnU9nRVWnn5aAxjxoiGFNYRW8h/qxC0iFjXSJ55xk2IxWhBb6sKq6OtWeZ
+	 jO6NM01aLrq14Vd5S3ZBYOrLIDKXAtxSRh03bRZ2vZFSNmQwopr/BGzLJUp8+7Q6fO
+	 cry4QrXTIdih6QgGjbRr5ZbHKzQT2iyEn277JTZQoHJuOdH6gk+J6+ibG6ZHo0s0dO
+	 vHG19LUgILmNetjp8j9vJ4X85bk4AeQGWQj4t0fkX3+U9M9OvraBgPNswyd0/L448j
+	 d4x4tmIE2T63/50/OCsKK6G/yNDY/d394c5lJ7nYkLbhmHTkJDVzOLeaAvzCc/jACC
+	 5qQVW9Ko/sdXA==
+Message-ID: <8f74920b-ba4a-497f-a565-5ca3bea4dab1@kernel.org>
+Date: Tue, 15 Dec 2026 05:26:10 +0100
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -100,80 +51,102 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [GIT PULL] Agent skills for v7.5
+To: Sasha Levin <sashal@kernel.org>,
+ Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Theodore Ts'o <tytso@mit.edu>, Lorenzo Stoakes <ljs@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Vlastimil Babka <vbabka@kernel.org>, workflows@vger.kernel.org,
+ ksummit@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Mark Brown <broonie@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>,
+ Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
+ Thorsten Leemhuis <linux@leemhuis.info>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Kees Cook <kees@kernel.org>,
+ Geert Uytterhoeven <geert@linux-m68k.org>, Dan Carpenter
+ <error27@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Julia Lawall <julia.lawall@inria.fr>, SJ Park <sj@kernel.org>,
+ Bradley Morgan <brads@mainlining.org>
+References: <20261211042531.621264-1-sashal@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261211042531.621264-1-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The runner uses nested timeouts when /usr/bin/timeout is executable.
-BusyBox timeout rejects --foreground and exits before starting the
-test. On Alpine, even a test that would exit successfully is reported
-as failed.
+On 11/12/2026 05:25, Sasha Levin wrote:
+> Hi Linus,
+> 
+> Please pull the agent skills for 7.5. This is v5 of the series, which Ted
+> rebased and added a KUnit skill to, with the review comments on it folded
+> in:
+> 
+>   https://lore.kernel.org/all/20261111225940.1573565-1-tytso@mit.edu/
+> 
+> v5 went into linux-next on next-20261127, and the review fixes were folded
+> in on December 7. There are no conflicts with your tree as of 7.4-rc6 or
+> in linux-next.
+> 
+> One objection is still open. Krzysztof doesn't want a new top-level
+> directory for this and would rather have it under Documentation/ or
 
-Probe for --foreground before invoking the nested timeouts. When the
-option is unavailable, report that the deadline is disabled and run
-the test directly, as with a missing timeout utility. Keep the nested
-commands for compatible implementations so their signal handling
-continues to work.
+Yes, I do object against another top-level directory, because this is
+mostly (or even entirely now) Documentation. We have different formats
+in the documentation, not only RST, but also YAML for Devicetree
+bindings. If you have scripts, these should go to scripts/ or tools/.
+The point is that "agents" are not special, it's just a tool, and as a
+standard tool should not be treated specially.
 
-Tested with the installed runner on arm64 Alpine and Debian. The
-BusyBox path now runs passing, skipped and failing test fixtures and
-reports their results. A long-running fixture completes when timeout
-is incompatible or missing. The GNU path still reports a timeout
-with status 124 and terminates the test's child process.
-
-AI assistance: OpenAI Codex identified the issue, prepared the code,
-documentation and changelog, and wrote and ran the regression checks.
-
-Fixes: 651e0d881461 ("kselftest/runner: allow to properly deliver signals to tests")
-Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
----
- Documentation/dev-tools/kselftest.rst       |  4 ++++
- tools/testing/selftests/kselftest/runner.sh | 15 +++++++++------
- 2 files changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/Documentation/dev-tools/kselftest.rst b/Documentation/dev-tools/kselftest.rst
-index 0772525cb..fa718453e 100644
---- a/Documentation/dev-tools/kselftest.rst
-+++ b/Documentation/dev-tools/kselftest.rst
-@@ -241,6 +241,10 @@ one would use::
- 
-    $ ./run_kselftest.sh --override-timeout 165
- 
-+The runner enforces the deadline with ``/usr/bin/timeout`` when it supports
-+``--foreground``. Without a compatible utility, the runner executes tests
-+directly.
-+
- You can look at the TAP output to see if you ran into the timeout. Test
- runners which know a test must run under a specific time can then optionally
- treat these timeouts then as fatal.
-diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
-index 45fb8ec38..c51fcbecc 100644
---- a/tools/testing/selftests/kselftest/runner.sh
-+++ b/tools/testing/selftests/kselftest/runner.sh
-@@ -46,14 +46,17 @@ tap_timeout()
- 	# nommu doesn't support timeout command (missing fork(2))
- 	if is_nommu; then
- 		echo "timeout isn't supported for NOMMU"
--		$1
--	# Make sure tests will time out if utility is available.
- 	elif [ -x /usr/bin/timeout ]; then
--		/usr/bin/timeout --foreground "$kselftest_timeout" \
--			/usr/bin/timeout "$kselftest_timeout" $1
--	else
--		$1
-+		# BusyBox timeout does not support --foreground.
-+		if /usr/bin/timeout --foreground --help >/dev/null 2>&1; then
-+			/usr/bin/timeout --foreground "$kselftest_timeout" \
-+				/usr/bin/timeout "$kselftest_timeout" $1
-+			return
-+		fi
-+		echo "Running without a timeout because --foreground is unsupported"
- 	fi
-+
-+	$1
- }
- 
- run_one()
-
-base-commit: 1d31c4e963b8e341d86f218b26c75bcd1107b79a
--- 
-2.50.1 (Apple Git-155)
-
+Best regards,
+Krzysztof
