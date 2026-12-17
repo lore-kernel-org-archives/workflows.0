@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492286;
-	b=ZEO6UsbG+N38xKCLVt4XeLEQBIM3qakphKtw2Vv4CqDLSSv+gmnF4DAw8aKkjM0ClBS/
-	 1/gL5hQJQ8jOBsi1Kh7aDqjycjqRVq0giTOSsLnFBG8OJP9cPZkulKgy4F/KbDx9Qq2O9
-	 DPb/OLHT3tJ52WB8amegtYUguQ3I84UrFtnNQN3ZUDlDUu+/10E3nUeeErhFFuoRvSKIu
-	 YaZztnRoG2UP1q+1eOfYfTQGETWRKl+IEyfDZW13KkLzWgaS87XRWmoKLeccwCAt/DVga
-	 UrmhGbGlRxrlLDmm5P/a6ER+V7QABh9Obw6k0NLtDMN7xVWJa20iFahzYGLP/2Sb7bw==
+	t=1797493295;
+	b=hcNjxlbVlsxSJUHf7veWifJLe4wPw6BWfcmXN5kpdme/vRGKEUVePMMVj+7esORg6KCB
+	 y9no4TeXZVKRqUV3TR+YA0B9vrxazHLm9rlsjdwRlPreTLlBt4kkyTwt3PvcdrEH9MQkI
+	 7Fp+lV73HXnoT08hXx12LPpor/lQQALFh/RLFyHMue+mSXRHG++ruoXuCft/h+eGWsowm
+	 VARkXXXfpVp/oTxYp9UskA/0OAXnWW4CZn+q+4C+8KBce316zgJd7LMO+PDD3Nvb5nPYA
+	 PyOyVxDF97d1zyBXGalxH4IBTK9vafakXNW1UdiQwl+fMCqjo54rJ9IXWeKVftaOcZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492286;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=u4Iha/I6tfpvmVXoAD4Z46olhk/WRYOv6JFp+K8b4Jo=;
-	b=yaVXuyuTOXiW1IH4eIcLEDQr0OVaTqAzlNs1RW+MS3iAVcea14PSmDTEUyP+2JP/wEGW
-	 R5ZMAVZIU2PZmx1DkPhHDLtBAx+6ttPpFCmEKvBKBeENRfahgBX0OQk3EeSR6ofDPX6Ms
-	 0hfzHh5KbHj6nghvS17mnhmMl+18J9xUhYSVvjgSiDtyYzhrK5QD6DCFmWJsaN5ikJvoE
-	 NpSHDDkwtsRpRyTlF8EBagOZ+Rrjb66PgVuJS5fdaPJaFFtzo9nR3WYQtpQyYNoNNA+76
-	 Oek/2j79xD9w67vyjkCdVaAoeM16KItv/Bwe4aQUGW12ue1EGdSs5swsxgL4fhhX78Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493295;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PcOhnZFj2jrGj4F0Ct8Y4shcOUcrjNA0e4Q4e+t1RIY=;
+	b=OxIvhJCF6FFtQuV92eAIfUqfSY3KKZjAsl7yofObxICuZi47MxNTiq9wFKHB7ltYbI7k
+	 eUwKPLElq46MynqyMJmn8Jbookp3i6SzhU4uAcsSQG6Dg6AW+nF//Y//wGu6pi9lgCtmp
+	 qNOFDwRbuQhq2uidlxG4lozkPl6IaLPG1IFHzJ/umXIIY/Cc8llZk+XJY3zWOqvtZnt1F
+	 rb8YxZd9GuLw9Rvk/rkSDwIQ849JqGZYX+woNA7DsGcBS3WUcflFojGSgaYP0v6JqOymq
+	 qOfsCPtzIHpDXTjGwt0MiCj9xCFd7S556NLXPnEqy7wTfXNStX1uU1+RfBsi3L8CTQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpxcwCrS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="LD9oKC/W";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCB9606A32E;
-	Thu, 17 Dec 2026 07:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E57606A31D;
+	Thu, 17 Dec 2026 07:41:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E57606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpxcwCrS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A561F00936;
-	Thu, 17 Dec 2026 07:24:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492286;
-	bh=u4Iha/I6tfpvmVXoAD4Z46olhk/WRYOv6JFp+K8b4Jo=;
-	h=Date:From:To:Cc:Subject;
-	b=cpxcwCrSZMlDS/DFDb3HThPXwy2t+OdCSiOiCbS3PMt1D6WTsEYpCdiADcnkFOE8M
-	 rRUbaQZ8dBCkGHW3llo62GZw/bGZ1Uys7EaVJr0xsk3VIzY975De02lG2mgBKlLN1c
-	 FT5tyRyN/pe1Jy3FOU69rFsqp3D15a4B6wJdZ0nHRSVSpWlN//2hi3+43so4obO6FF
-	 EfWN3GsVgEqq843Mkmo6ZPDWB4ozJbKvYK7nlSP1NwULopnA6GaGdc48e28MBNcSLU
-	 AOOf4/18voroIGShnf0l1nTxwh2avfg9Yj6kE3rJVVYtwQAc82W+Q4SlY1Gh4R684O
-	 PLjSHYs42Ph2A==
-Date: Wed, 16 Dec 2026 23:24:46 -0800
-From: Kees Cook <kees@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Daniel Pereira <danielmaraboo@gmail.com>,
-	Carlos Bilbao <carlos.bilbao@kernel.org>,
-	Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
-	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	linux-hardening@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Dongliang Mu <dzm91@hust.edu.cn>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove myself
-Message-ID: <20261217071707.2135364-1-kees@kernel.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LD9oKC/W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Pc
+	OhnZFj2jrGj4F0Ct8Y4shcOUcrjNA0e4Q4e+t1RIY=; b=LD9oKC/W7j2SNp2CiZ
+	Ks1dBzDl7/ja7M/oqDdjyy6njmU+uKQA3C4jNnzw9hCgRLFRnSjP8LaMxSVfaKJ/
+	OW2KrxUciDIewS3xZtVIAogjrpA7tnxrRGL1dnPfua3Ob9kKnbhbguO9RrNP3j8d
+	t0TFIhpM6H/Eqq/cpRyCt3EzE=
+Received: from atx2 (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD335XSkSNrrbSQPg--.10086S2;
+	Thu, 17 Dec 2026 15:40:13 +0800 (CST)
+From: Xionggui Chen <evers_chen@163.com>
+To: jason.wessel@windriver.com,
+	danielt@kernel.org,
+	corbet@lwn.net
+Cc: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	dianders@chromium.org,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	kgdb-bugreport@lists.sourceforge.net,
+	linux-serial@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	workflows@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	evers_chen@163.com,
+	Xionggui Chen <chenxionggui@lanxincomputing.com>
+Subject: [PATCH] docs: kgdb: Recommend a dedicated port with nokgdbroundup
+Date: Thu, 17 Dec 2026 15:39:56 +0800
+Message-ID: <20261217073956.16265-1-evers_chen@163.com>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -65,87 +70,51 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD335XSkSNrrbSQPg--.10086S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr18CF4UXr47XFy8Xr45GFg_yoW8ArW3pa
+	yqkr1fK3sxt3WUC3s7Z3W8Jry3ZF95Ga17Kw1qk3WrZ3Z0v34S9r1ftw1aqFW8WrWIyay8
+	ZFZ8ZFyj9F17Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pir-PUUUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7B8-SWsjkd-ZXwAA3F
 
-Remove myself as Google's ambassador for embargoed hardware issues, also
-from the translations. Leave Google's entry empty until somebody else is
-named, as was just done for Oracle.
+From: Xionggui Chen <chenxionggui@lanxincomputing.com>
 
-Signed-off-by: Kees Cook <kees@kernel.org>
+The kgdboc documentation describes how to share a serial port with
+the system console. With nokgdbroundup, other CPUs keep running and
+can service receive interrupts on that port while kgdboc polls it.
+
+On a four-CPU RISC-V QEMU guest, GDB failed to connect in seven of
+eight boots when the UART interrupt and KGDB ran on different CPUs
+with roundup disabled. All eight attempts with roundup enabled
+succeeded.
+
+Recommend a dedicated serial port next to the description of console
+sharing so users can take this into account when configuring kgdboc.
+
+Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
+Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
 ---
- Documentation/process/embargoed-hardware-issues.rst             | 2 +-
- .../translations/pt_BR/process/embargoed-hardware-issues.rst    | 2 +-
- .../translations/sp_SP/process/embargoed-hardware-issues.rst    | 2 +-
- .../translations/zh_CN/process/embargoed-hardware-issues.rst    | 2 +-
- .../translations/zh_TW/process/embargoed-hardware-issues.rst    | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+ Documentation/process/debugging/kgdb.rst | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/process/embargoed-hardware-issues.rst b/Documentation/process/embargoed-hardware-issues.rst
-index c588a71402930..284b21005be38 100644
---- a/Documentation/process/embargoed-hardware-issues.rst
-+++ b/Documentation/process/embargoed-hardware-issues.rst
-@@ -306,7 +306,7 @@ an involved disclosed party. The current ambassadors list:
-   Red Hat	Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE		Jiri Kosina <jkosina@suse.cz>
+diff --git a/Documentation/process/debugging/kgdb.rst b/Documentation/process/debugging/kgdb.rst
+--- a/Documentation/process/debugging/kgdb.rst
++++ b/Documentation/process/debugging/kgdb.rst
+@@ -145,6 +145,13 @@ built-in or a kernel loadable module. You can only make use of
+ ``kgdbwait`` and early debugging if you build kgdboc into the kernel as
+ a built-in.
  
--  Google	Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM		Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
-diff --git a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-index 4fdae43d99215..7b8fbf948131f 100644
---- a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.rst
-@@ -310,7 +310,7 @@ A lista atual de embaixadores:
-   Red Hat       Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE          Jiri Kosina <jkosina@suse.cz>
- 
--  Google        Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM          Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
-diff --git a/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst b/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst
-index 15084a29e51e9..fc9e590a74243 100644
---- a/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/sp_SP/process/embargoed-hardware-issues.rst
-@@ -285,7 +285,7 @@ revelada involucrada. La lista de embajadores actuales:
-   Red Hat	Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE		Jiri Kosina <jkosina@suse.cz>
- 
--  Google	Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM		Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
-diff --git a/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst b/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst
-index c87d2ecda7d82..8fa47572e7b70 100644
---- a/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/zh_CN/process/embargoed-hardware-issues.rst
-@@ -190,7 +190,7 @@ CVE分配
-   SUSE		Jiri Kosina <jkosina@suse.cz>
- 
-   Amazon
--  Google	Kees Cook <keescook@google.com>
-+  Google
-   ============= ========================================================
- 
- 如果要将您的组织添加到专使名单中，请与硬件安全小组联系。被提名的专使必须完全
-diff --git a/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst b/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst
-index e8248217e5b04..306e3f354f231 100644
---- a/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst
-+++ b/Documentation/translations/zh_TW/process/embargoed-hardware-issues.rst
-@@ -223,7 +223,7 @@ CVE分配
-   Red Hat	Josh Poimboeuf <jpoimboe@redhat.com>
-   SUSE		Jiri Kosina <jkosina@suse.cz>
- 
--  Google	Kees Cook <keescook@google.com>
-+  Google
- 
-   LLVM		Nick Desaulniers <ndesaulniers@google.com>
-   ============= ========================================================
++.. note::
++
++   With ``nokgdbroundup``, use a dedicated serial port for kgdboc.
++   If you share the port with the system console, another CPU may
++   handle receive interrupts and read characters intended for kgdboc.
++   This can disrupt communication with GDB.
++
+ Optionally you can elect to activate kms (Kernel Mode Setting)
+ integration. When you use kms with kgdboc and you have a video driver
+ that has atomic mode setting hooks, it is possible to enter the debugger
+-- 
+2.53.0
 
-base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
