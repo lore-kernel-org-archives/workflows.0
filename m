@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500003;
-	b=3ZuPdZoGs8u2z0XuLPmSdJoIRqTSSssFqEA9UprtucUGtYyYM3UoH90CAvdZP5mZEzLM
-	 bgl0qprwiyDK8pGt/XR+hdAz4iqkX6ftWzDzkGV6tS0Q6nVb7osqOnU+Yr56vHLgPQnPb
-	 JN9R1g86A08nxKRJJrJPyW4vpc9x3y4b3GiZ/6V5KYzsVz2Y26giw4YS1Gb47LqF2edLA
-	 FwCwwYiFaCLSQ3qcvzjujk6fEUBWjW06m1Xq+loQE4af6cnMZvsDFHtJYZAGR74T+Cpu0
-	 VZHmeCL86wlmbNNBbo/1+62IGkhYAPp7OmlK3NmoLowVZIFxypO4/Z29r4DrXTb5TwQ==
+	t=1797513163;
+	b=C0QPcB2xrqXJqXuN8k2XPSeGjPxv0h+C8jZxgySUpHeGuUgYxg8M0rTQTQY0Wd75fDLR
+	 BIU1hCnBF51HC/E9zpskSxE70U3X7lel/5/VH/gUB02cXkjB53JAc/GVX1L49lmx6KzWY
+	 +mSpyencNdabUB/j7QBV4HcSq6j/S1Ys3b2BZAPwiVh4NJLMHbyxBQOub2LMDacFYYgbf
+	 52tGX+pIuu2uXDLwTLS2kpsZcO4BRPjpXYLvdUuZ8AwUyDjBtyWuhDkZm0WaJG8snCSbp
+	 lo1I89oXrnggyimW4h+RGUS/cDfPF4qoTT1K4iIsHgp6PHHMlZ78VQZhpFWzAfiPopg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500003;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LiPu2RUBEOit/O07+52PcBVUCiz0fdA5csu0efLmxC4=;
-	b=jS+XLp5Ip5qajclsMqw256luMkUW2TgZL5LFIGGNfGSmjRoQB5BXvCIX+cckCSg91VZZ
-	 YeY7k8g/Ks5UbJN2BaoBBtksjsn9OlrgzVnwpJzylj49TygtRAM934KLuo33iERlUx5fy
-	 5WoupUX54CKIL4oafvbsGy4XPNa2KNiXr+W3LWdMpRO2H12az6j5Iu2cpMcvqDfjV4udS
-	 wIuL5zmeKs9azj3tiiqhyyI+qMpa1n5A9oa7PL3NmPc8UJfObPmWlyQ3+3QPldNP7tXun
-	 RGg0yi+11EtOnRzbG6Dqdnkh6BwsRCRIDQcV7CDbykChGRkZa10OJc5SxfIVoIg/aYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513163;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=WMYubz1LX+/goMdFG+LPg+1ayevwu6OMdkx0CYuvsGs=;
+	b=Fun3OgGXiD81HlDB1cg9XQkPJZ3ZV5nsWO/xzJ5x13cjhen7Wwb6z74bxRitZ1NYLz0/
+	 m/RB9n7zWmfNjU0OjPmsYZF+Y29RiVrUshLyjkpd68RCOSJ8MhK6p6U+3F5qC5Oglm43b
+	 xSNkRsbLB55IG6CzpGb8KeBYK/D+EthgJBhaTFG/2/D6yIxuiLOBi4xA6mIszpnfCKHYA
+	 6OwrULJnX++sb9cXG2OkhDManO31zxE9SfH6/zpT2dDY6bPlYz4nR34x3ow8GGYtuDBzy
+	 X1bC71/Z7PWsmkZuC/4N2XgKzudREaYgQ7LuMtomGbIUnyr/QEI/QF0t3onwnIPc4EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1wt.eu;
-	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ixNNYBxA;
-	arc=none smtp.remote-ip=51.159.59.229
-Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D03606A333;
-	Thu, 17 Dec 2026 09:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D03606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDD606A31D;
+	Thu, 17 Dec 2026 13:12:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FDD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ixNNYBxA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1797499995; bh=LiPu2RUBEOit/O07+52PcBVUCiz0fdA5csu0efLmxC4=;
-	h=From:Message-ID:From;
-	b=ixNNYBxAfwJ4L2v8/v29+8lMRbfHhT0DeIpPOWdzvLM/iqlKvW0XVjAI0N5Zrmw5a
-	 K2ez0xXrhH9o2FS3ZiV/MmPIlTKqzdHoSx1Kp4lpgDyvTgdy3hImytHKMtaS6yrr4Z
-	 PHjk7V/0Qqe+PilHeXKCFfod2anWjVIIFCx6BVTA=
-Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id 067A4C08E1;
-	Thu, 17 Dec 2026 10:33:15 +0100 (CET)
-Date: Thu, 17 Dec 2026 10:33:14 +0100
-From: Willy Tarreau <w@1wt.eu>
-To: Kees Cook <kees@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Security Officers <security@kernel.org>, workflows@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-hardening@vger.kernel.org
-Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for AI-found
- bugs
-Message-ID: <ayOsWm693QIKgWYz@1wt.eu>
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797513161;
+	bh=XKdZGkJHfbjZ6rU2RBQ5GsUQGDnGASsVke08c5NBQVo=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=hGPuaHtg2BZw+RTjrOgKacWyqbyR22jsKyhwxzQbYxH9wk/fJX7f6PJri8qzKYsHq
+	 6xRQENpl1mvwAUwmWQb55zU2b1kLczYtz46+9sRiVwIlp0RyR4ZhYFr8ipZy0Q/K9t
+	 4rNB+VnBtCohWjvLnGgEfrkE6QcUIRQHW7fgtYik=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 73C031C0069;
+	Thu, 17 Dec 2026 08:12:41 -0500 (EST)
+Message-ID: <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
+Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for
+ AI-found bugs
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jonathan Corbet
+	 <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	 <rdunlap@infradead.org>, Security Officers <security@kernel.org>, 
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+Date: Thu, 17 Dec 2026 08:12:40 -0500
+In-Reply-To: <20261217050604.i.756-kees@kernel.org>
 References: <20261217050604.i.756-kees@kernel.org>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -65,49 +98,31 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217050604.i.756-kees@kernel.org>
 
-On Wed, Dec 16, 2026 at 09:06:12PM -0800, Kees Cook wrote:
-> The paragraph on AI-found bugs, which is the first thing an AI reporter
-> reads, says to treat the bug as public but doesn't ask for a fix. That
-> only comes much later, under "Propose a Fix", which also reads as
-> optional ("if a fix is proposed"), while coding-assistants.rst says that
-> writing the fix is not optional.
-> 
-> Ask for a tested fix in that first paragraph, rename the later point to
-> "Send a Fix" and say there that a fix is required, and rename its
-> section to include "and fix". And "resorted to" is weird; just say
-> "used".
-> 
-> I found the line-wrapping hard to read the diff, so here's a trimmed
-> version of "git diff --word-diff":
-> 
->   If you [-resorted to-]{+used+} AI assistance to identify a bug, you
->   must treat it as public{+, and send a tested fix for it+}. While you
->   may have valid reasons to believe it is not{+ public+}, [...]
->   needless embargo. {+A tool able to find a bug is almost always able
->   to fix it (see "Send a Fix" below), and the fix is posted publicly
->   like any other fix (see "Sending a fix").+} This applies [...]
-> 
->   Responsible use of AI to find {+and fix+} bugs
-> 
->   [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
->   [-propose-]{+write+} a fix and test it before reporting the
->   problem{+: a fix is required, as the procedure in
->   Documentation/process/coding-assistants.rst describes+}. [...] the
->   issue is likely not a security bug{+, but still worth fixing+}.
->   [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
->   [...]
-> 
-> Built with "make SPHINXDIRS=process htmldocs" (Sphinx 9.2.0); the
-> changed text adds no warnings.
-> 
-> Signed-off-by: Kees Cook <kees@kernel.org>
+On Wed, 2026-12-16 at 21:06 -0800, Kees Cook wrote:
+> The paragraph on AI-found bugs, which is the first thing an AI
+> reporter reads, says to treat the bug as public but doesn't ask for a
+> fix. That only comes much later, under "Propose a Fix", which also
+> reads as optional ("if a fix is proposed"), while coding-
+> assistants.rst says that writing the fix is not optional.
 
-These are welcome improvements. I also appreciate the stronger wording
-which aims at trying to preserve our nerves on the receiving end ;-)
+The changes as far as they go look good.  However this bit also looks
+like it needs changing
 
-Reviewed-by: Willy Tarreau <w@1wt.eu>
-Willy
+> If you are unsure whether an issue qualifies, err on the side of
+> reporting privately: the security team would rather triage a
+> borderline report than miss a real vulnerability.  Reporting ordinary
+> bugs to the security list, however, does not make them move faster
+> and consumes triage capacity that other reports need.
+
+I'd suggest it be updated to
+
+If you did not use AI to find the issue and are unsure whether it
+qualifies, err on the side of reporting privately.  The security team
+would rather triage a borderline report than miss a real vulnerability.
+Reporting ordinary or AI discovered bugs to the security list however
+....
+
+Regards,
+
+James
