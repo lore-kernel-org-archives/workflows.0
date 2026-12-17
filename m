@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513163;
-	b=C0QPcB2xrqXJqXuN8k2XPSeGjPxv0h+C8jZxgySUpHeGuUgYxg8M0rTQTQY0Wd75fDLR
-	 BIU1hCnBF51HC/E9zpskSxE70U3X7lel/5/VH/gUB02cXkjB53JAc/GVX1L49lmx6KzWY
-	 +mSpyencNdabUB/j7QBV4HcSq6j/S1Ys3b2BZAPwiVh4NJLMHbyxBQOub2LMDacFYYgbf
-	 52tGX+pIuu2uXDLwTLS2kpsZcO4BRPjpXYLvdUuZ8AwUyDjBtyWuhDkZm0WaJG8snCSbp
-	 lo1I89oXrnggyimW4h+RGUS/cDfPF4qoTT1K4iIsHgp6PHHMlZ78VQZhpFWzAfiPopg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513163;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=WMYubz1LX+/goMdFG+LPg+1ayevwu6OMdkx0CYuvsGs=;
-	b=Fun3OgGXiD81HlDB1cg9XQkPJZ3ZV5nsWO/xzJ5x13cjhen7Wwb6z74bxRitZ1NYLz0/
-	 m/RB9n7zWmfNjU0OjPmsYZF+Y29RiVrUshLyjkpd68RCOSJ8MhK6p6U+3F5qC5Oglm43b
-	 xSNkRsbLB55IG6CzpGb8KeBYK/D+EthgJBhaTFG/2/D6yIxuiLOBi4xA6mIszpnfCKHYA
-	 6OwrULJnX++sb9cXG2OkhDManO31zxE9SfH6/zpT2dDY6bPlYz4nR34x3ow8GGYtuDBzy
-	 X1bC71/Z7PWsmkZuC/4N2XgKzudREaYgQ7LuMtomGbIUnyr/QEI/QF0t3onwnIPc4EA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797529400;
+	b=DWIM1SbLs0ifLwxQ4+cjsD5y5R3nUVDjYYjNkbw/IW3HbhdS6CwOVOSsK75kTWKIkl0m
+	 luL2Yr/1qmYqAjly3WE6CYnj34Krwjlq9H6FkJJWMf6zURvsduqItufg1qhqBacAHsyjt
+	 vzh6ArbIOcuUqkCLurzfdIQXNlyovBhyG9JQaqeeFAIBVvYCg2LXKGPTzK4u41f/M9IK/
+	 N7gwhMjWE0tS31Wr98V0XUQo+gKXZBL8PsbX51sntUmRzb/2ihRUn0g1YMr6HtHLI4osp
+	 LbP2fAralMiPY0XGc2aZVl6faH+0nqsxbJOFHlSTDEpW/QpZqvuORYkMwIbUmOclTBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+	b=3UWvKViHNMBz9QNNb/m+x9GehcO8w1RnOGoX5S85Fmdk7trKTktMCCCF+jYD8Zg6c28c
+	 /oNIU2ZNu5Uru0hW/IIpWoak8Xvn9wVkyrCkhJ84sMsGpyFOJ8hdH8D58hMRMY/PTNHek
+	 aD6eKL3UHdc3sKasVudrh7KVgHEhTRkF5CGe7XHDbjua8Fay87CxkKiyd90SIEW0GIVLS
+	 tdRx6/5dPSO/+cj6fl/q+ny3wolnq3Nwl4me5MKmu8fFyTHe/0Y3pdflN50NVAXWVPtzF
+	 ek0WVCoVfiI4WOcHlYIY5/3GsrEeeFLUsneTFVCCUNPxAlC2UWyajmbx3raXKIna8BQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="AoNWq/Ff";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDD606A31D;
-	Thu, 17 Dec 2026 13:12:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FDD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33B6606A32C
+	for <workflows@vger.kernel.org>; Thu, 17 Dec 2026 17:43:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33B6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797513161;
-	bh=XKdZGkJHfbjZ6rU2RBQ5GsUQGDnGASsVke08c5NBQVo=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=hGPuaHtg2BZw+RTjrOgKacWyqbyR22jsKyhwxzQbYxH9wk/fJX7f6PJri8qzKYsHq
-	 6xRQENpl1mvwAUwmWQb55zU2b1kLczYtz46+9sRiVwIlp0RyR4ZhYFr8ipZy0Q/K9t
-	 4rNB+VnBtCohWjvLnGgEfrkE6QcUIRQHW7fgtYik=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 73C031C0069;
-	Thu, 17 Dec 2026 08:12:41 -0500 (EST)
-Message-ID: <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
-Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jonathan Corbet
-	 <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	 <rdunlap@infradead.org>, Security Officers <security@kernel.org>, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
-Date: Thu, 17 Dec 2026 08:12:40 -0500
-In-Reply-To: <20261217050604.i.756-kees@kernel.org>
-References: <20261217050604.i.756-kees@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AoNWq/Ff
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so8106215e9.3
+        for <workflows@vger.kernel.org>; Thu, 17 Dec 2026 09:43:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797529398; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hdD/217+V19tfiHDSIRfRG6YXfxorlnJtS52ykNxeWg6HPQXuLkzbIBvNlZWkST+Y7
+         iGiCpMhaYNAgWWgNWKWBwfi092ZsW5r8xJG/duQ/lxtiB+rkUoJQ72mk+cBD+6/iJWrf
+         2dmW9xoZasrQzZmBq5tV5LN8TZHdpSVcjbv7/zTRdoMvuf+DMFOzzH4vDQM7I25UvLhK
+         0ALrSdNaq+lhc/lJFrELYmkdHUM5Y8UegpD96OWwoKCbnpJIWTI7I1COlFW503TZbDDD
+         3BQQowWZ+hGw4saP4fd+0C99Mof3Z9AP6U6KK+148IpVVnJi2F8FOSQhdPmhbQMpNBsD
+         7mqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+        fh=uQsCv533ksb6Clp3niAMwGWpUTJFLOcQDGsBofpAu18=;
+        b=J0TFV7c9888f/qeQN0wolQluwsf9ht8/xQKDjg5Q/3mDquLVIpvZj6k5EXvJU6Ntsc
+         2Gy8RKJjeusNhhZtvn9Og25rzjO64A14rpGFqeoLOqH1m6c7Zp/IimBPcFsjaA2AYLm8
+         OtXH43vbD64p+SlLY0UvDOamuyelYnrK5LreTs/qY9NLhh6ns2O9FChwULTQZ+qH8voC
+         dkEUxgLDg0QcT5ZmLhx19Faa/yF3XBdG5T+CL9AXmf4TsaqX1bB6yNhB32v3HUzsK/Jy
+         iONylE4n5tvshQdKdajGFGRISEUIXJKsYcz/KkgbIkR9G3jDxZgDzAiaAe8B4FDivAao
+         tzsA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797529398; x=1798134198; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+        b=AoNWq/FfvsyH8Z1E8dvEShddohiDY9PFoFGBHsFFLo4GH3lKcfi3o3UAzvsAhT22+0
+         BBMqtNZE88nLI9MxSerqlW0t8dRPiiGRCANRDVx/J7rDsJs+4dDg91hzNY0VE8v9bJPg
+         c/HVl4mQh//0TImN0u7URYU9magE0//Tw9pk9MJ+qcB5mzQStTMtaZn0elahBEMB1dWn
+         Mq8wSzBQESA/0KsxiNh4GAnVi01W78AEayhsbAJ6q9reRoqlHOPAiZKvdvsCU8UokImx
+         GLAvVmdQOw03JQWDCLzliKrqrVMHUz7dlp2K29+tFtvdIZgFCRuISThpG4+JG++nliNB
+         v2YQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797529398; x=1798134198;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+        b=zOBOzGzcwNt3QyZEJ8oPhNqvrw84F580L8sfqc2/fSm4kR9rKfDcwTurnlayTjveQh
+         8Jb0h1MCAqljLWiaE6Jt8Dq7Obh7JSjY8NCRsxfU1sI7AynNJn+TH0TwZA2up6OqTp2H
+         tAg+2WUpceSf040zxl053EtyrzVmS+eMyg597uibACZNO1MmOB/JWj/6cGDNX3ljm8hu
+         bh2EonzapsHSIMF+Mz4MqKbD7Wd/l03GDhiBT56rRjJA3Q6+jw88nbq7C/Ytmq+q5U65
+         QSo74O+d4u3cVPJ9EhQl9YWlK0Q7lPA80tnl1c865DE96IPUOUv74LiJV0/baCxQc7+B
+         qEAw==
+X-Forwarded-Encrypted: i=1; AL+hErFIVKXfrjrXW3t2S9BCxDj0IQAU226yJpyGlLfGbjhXGdx4u3siqG5+AsSuu+E2ocVok229z2pBt50=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGX5ycq+/kcS32GWWyr4yrFixXh1z2C/UQzLrlo0dmqsh2DUy+6
+	0yseLKOhcQMSnAljIbEGg9kVs4eMpPCZ/vhPiidYS/bZFhvYVfkUexn5LDAdJWDlkPvYedWPrt6
+	O2kATmL8iyW38NVUjXrykrTk97eP+iQB4acTSbP70
+X-Gm-Gg: AZFdTZeRiZlgFZmkyR+UxLSDyok/fJ5tpSxdl0ouxbHFjB5R5MVkmY1c1+m4EfLbHZC
+	J4mJxT/Ed1BxJQnlNyru6h5ts4aBwd1yztdAJiv0wam/bzUhV90NeMl71dEVNUTVJyJikCtXIXs
+	yZr1VE9mRo0qIkuXKog1PfvXw0VKIwgKVfIhQWkq0ykbHtIFYntMrnlqy31ABRuBIw8Fye218l8
+	NA/y8bLN2/EnUaOI3naexwh0m/VwegfjVOTj9hbiHaG/dhLhssKs44iZ3L8QWvhEuX/W4oA01D9
+	cK9t8W4t5seZ/FVF3iehlyANzDBBeQydgt6P6cbEmLGheTqUYpGQGy6w/J7rrBBrCa1Yeevaqbn
+	LfpEPTZc1mZZ0O/awkfxkLsYnef0b5mkp6nrLdgBQh22WGkPd0UpmPWMaaLdO5yX0gdCBILa+uh
+	BXcJBMrlvoGLgfr2K90L/uOm08CXFaWpDNKQ26SrTnMzWid/EYw/1M/8oQ9HKi/131lBv6dL7cK
+	gSdyPfLQWPXKe4+Y8cemjwb2Z5ktePTl8QPhgCspnHl6h5jjWqudUPaSw==
+X-Received: by 2002:a05:600c:6285:b0:4a1:992f:d0e7 with SMTP id
+ 5b1f17b1804b1-4bd9e0bf789mr43380685e9.16.1797529397769; Thu, 17 Dec 2026
+ 09:43:17 -0800 (PST)
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -98,31 +106,145 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261217071707.2135364-1-kees@kernel.org>
+In-Reply-To: <20261217071707.2135364-1-kees@kernel.org>
+From: Nick Desaulniers <ndesaulniers@google.com>
+Date: Thu, 17 Dec 2026 09:43:06 -0800
+X-Gm-Features: Aa3M54rDIQkIFbvDOzkYXXVwD926e9QPyWiqAX_PUS-1hHO4XwSZAy-a8z0YXeE
+Message-ID: <CAKwvOd=_KJDXpyMhO2HAXh0zjSbXcZYVOvr38m9p1BMzsCPmAA@mail.gmail.com>
+Subject: Re: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove myself
+To: Kees Cook <kees@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, Daniel Pereira <danielmaraboo@gmail.com>, 
+	Carlos Bilbao <carlos.bilbao@kernel.org>, Alex Shi <alexs@kernel.org>, 
+	Yanteng Si <si.yanteng@linux.dev>, Chen-Yu Yeh <chenyou910331@gmail.com>, 
+	Weijie Yuan <wy@wyuan.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-hardening@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dongliang Mu <dzm91@hust.edu.cn>, workflows@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2026-12-16 at 21:06 -0800, Kees Cook wrote:
-> The paragraph on AI-found bugs, which is the first thing an AI
-> reporter reads, says to treat the bug as public but doesn't ask for a
-> fix. That only comes much later, under "Propose a Fix", which also
-> reads as optional ("if a fix is proposed"), while coding-
-> assistants.rst says that writing the fix is not optional.
+On Wed, Dec 16, 2026 at 11:24=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
+>
+> Remove myself as Google's ambassador for embargoed hardware issues, also
+> from the translations. Leave Google's entry empty until somebody else is
+> named, as was just done for Oracle.
+>
+> Signed-off-by: Kees Cook <kees@kernel.org>
 
-The changes as far as they go look good.  However this bit also looks
-like it needs changing
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 
-> If you are unsure whether an issue qualifies, err on the side of
-> reporting privately: the security team would rather triage a
-> borderline report than miss a real vulnerability.  Reporting ordinary
-> bugs to the security list, however, does not make them move faster
-> and consumes triage capacity that other reports need.
+> ---
+>  Documentation/process/embargoed-hardware-issues.rst             | 2 +-
+>  .../translations/pt_BR/process/embargoed-hardware-issues.rst    | 2 +-
+>  .../translations/sp_SP/process/embargoed-hardware-issues.rst    | 2 +-
+>  .../translations/zh_CN/process/embargoed-hardware-issues.rst    | 2 +-
+>  .../translations/zh_TW/process/embargoed-hardware-issues.rst    | 2 +-
+>  5 files changed, 5 insertions(+), 5 deletions(-)
+>
+> diff --git a/Documentation/process/embargoed-hardware-issues.rst b/Docume=
+ntation/process/embargoed-hardware-issues.rst
+> index c588a71402930..284b21005be38 100644
+> --- a/Documentation/process/embargoed-hardware-issues.rst
+> +++ b/Documentation/process/embargoed-hardware-issues.rst
+> @@ -306,7 +306,7 @@ an involved disclosed party. The current ambassadors =
+list:
+>    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM         Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> diff --git a/Documentation/translations/pt_BR/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/pt_BR/process/embargoed-hardware-is=
+sues.rst
+> index 4fdae43d99215..7b8fbf948131f 100644
+> --- a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.=
+rst
+> @@ -310,7 +310,7 @@ A lista atual de embaixadores:
+>    Red Hat       Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE          Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google        Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM          Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> diff --git a/Documentation/translations/sp_SP/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/sp_SP/process/embargoed-hardware-is=
+sues.rst
+> index 15084a29e51e9..fc9e590a74243 100644
+> --- a/Documentation/translations/sp_SP/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/sp_SP/process/embargoed-hardware-issues.=
+rst
+> @@ -285,7 +285,7 @@ revelada involucrada. La lista de embajadores actuale=
+s:
+>    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM         Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> diff --git a/Documentation/translations/zh_CN/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/zh_CN/process/embargoed-hardware-is=
+sues.rst
+> index c87d2ecda7d82..8fa47572e7b70 100644
+> --- a/Documentation/translations/zh_CN/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/zh_CN/process/embargoed-hardware-issues.=
+rst
+> @@ -190,7 +190,7 @@ CVE=E5=88=86=E9=85=8D
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+>    Amazon
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+>  =E5=A6=82=E6=9E=9C=E8=A6=81=E5=B0=86=E6=82=A8=E7=9A=84=E7=BB=84=E7=BB=87=
+=E6=B7=BB=E5=8A=A0=E5=88=B0=E4=B8=93=E4=BD=BF=E5=90=8D=E5=8D=95=E4=B8=AD=EF=
+=BC=8C=E8=AF=B7=E4=B8=8E=E7=A1=AC=E4=BB=B6=E5=AE=89=E5=85=A8=E5=B0=8F=E7=BB=
+=84=E8=81=94=E7=B3=BB=E3=80=82=E8=A2=AB=E6=8F=90=E5=90=8D=E7=9A=84=E4=B8=93=
+=E4=BD=BF=E5=BF=85=E9=A1=BB=E5=AE=8C=E5=85=A8
+> diff --git a/Documentation/translations/zh_TW/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/zh_TW/process/embargoed-hardware-is=
+sues.rst
+> index e8248217e5b04..306e3f354f231 100644
+> --- a/Documentation/translations/zh_TW/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/zh_TW/process/embargoed-hardware-issues.=
+rst
+> @@ -223,7 +223,7 @@ CVE=E5=88=86=E9=85=8D
+>    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM         Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
 
-I'd suggest it be updated to
 
-If you did not use AI to find the issue and are unsure whether it
-qualifies, err on the side of reporting privately.  The security team
-would rather triage a borderline report than miss a real vulnerability.
-Reporting ordinary or AI discovered bugs to the security list however
-....
 
-Regards,
-
-James
+--=20
+Thanks,
+~Nick Desaulniers
