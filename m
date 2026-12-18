@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560666;
-	b=gfUrspESjHCAi7kmMTrRBEEuU9xg93eZfaBynIvenw+YUn2+qs5PZbbKj5HvIZ5yH4al
-	 vhA8JtqXfbfpu956D18FnSx4HHQT4U1vxg4g+YHZRY9ZTW4IXOGxea80Zr8BoNcl4QBs/
-	 EdbUFYTuY0FIA5mHs1W7g1ohxotWIq38i4ql7AG+t1eu2uQBPSjVzyYj465UnHO8NqtuZ
-	 DpBb7slC3VE1CQCE4PQDCjQjxCH5UEjGDuq/erO9GbxIAp9JIrmyubvZxBFz4/8+8Vqft
-	 tnmsNOPPQV+t180IqqLfcXMAr1g06RIstCR2UTRvBNom5+OdcUFq2x5nHe7c4HOHpLA==
+	t=1797566742;
+	b=NPy6BGhcRP2Wc9PNRsTkB5N1LpXuvTpaeY118ugleM+R0xEC8mWgBhg7vabG4xkyz0fi
+	 F6g9ulA/VLc7YI0sb4gGkxEs75RAhpwfPyx1bWicvPvmfYvW5rnBb36tXU3XUSPxowewi
+	 jisfO20T9XbH+4IP/Bnd/2hTT2heeRm1h6IlXKdSTyuQnCFsmFcAD4VDa385sqbBocDDf
+	 EY9heN4uTmtb/tAaqa+L9C9BTCEtjJC9YptO9Q4fwCtpgkrrCbLyq4p3ZQmXcX7GO3ALg
+	 1xeex77Zai9EHKt+LzH31fWsmS6zc6q/yuz7uUoZGltMnVGQlz9yK5nQ/qxRcQxWM9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560666;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=zkF1VVNJ3BmRh/ujU/tisLu36a3r2HFrQu2wMATjlow=;
-	b=mxMV7eKXZkR9TCav9E/GdEm7Q4IfIuCGX1Xues1WnG70npsxQIUfWkMvy/VW80y+v/vf
-	 8d6KOZtJHSipTuy2e68jviwMELdfpeshm7JsuY8GUOZoi53RL+pFLNzam7e2ZlndgIKJq
-	 Nf93o7ma1XVUfz0g24+jwI68F5O7L3W2jSUH5YMb9mITzFfQd8jdKC8y9Ua6N4nC5p8iG
-	 35q4kGth1sczLcjRTr67QWsVXEgoZEDDd6Cr8xI7VMcRKmBHGlCF+n0vhD1r5OUhnKe5P
-	 /UpSBdoXSWzJM4ZhB0r8E46sApsoBv2EahpHgXWU8HBS6+bCYTIXjajaMgOOK4xeE1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N7cuR910ybtadeZb6AsUp1bzFWbbWjUSHnAX1NkAOrA=;
+	b=C+/0XtsU7q0tpFptV5eI8CoCQeMyHSYWjdI5FLG3QhfkHJp0maJdW+lrmEiQ/a3rniPV
+	 fo66szqVcL7akkaPhof0/5Jov6G6ZeLtKXLBFqrHpkln5N0pVrk95URf3bqJycM+JwamB
+	 mpXbNDeJpV99Gq+Ier5Bdm8+4q1XrQdK2iu+Q6CQEt0X1SQsEnQ4jbPgEELsj8EbsxBnr
+	 90alK88nPd7zYdZG061Je777eO82ZDbtYL3GF3ZEN24Y9dvC6qVINL4jB3WYS1j+MWEO4
+	 USDM+v+2C7DHaOBzvPkXwmgF6XwYWFfG+9tJGwZmQajfh6LtwL6NUwHh63QIpQIHCaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5AtjvSf;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5+e33Y4;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F51606A680;
-	Fri, 18 Dec 2026 02:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F51606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F330606A338
+	for <workflows@vger.kernel.org>; Fri, 18 Dec 2026 04:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F330606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5AtjvSf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zk
-	F1VVNJ3BmRh/ujU/tisLu36a3r2HFrQu2wMATjlow=; b=p5AtjvSfbh9bbnAuJY
-	v4QzAs/YO/zsWJTrGx/DYJngh/zfsZVg7knRJ3f+ZsGdAql0zVDC4geUI7KPAZ+E
-	UaBWBHiUMS8iQNr7j36T5ZYibZ5UjIvm1ftjxH+NVo+KG/ZPTar/90RB50u4RBCs
-	/iOIZunNc84HHGk3tn235+180=
-Received: from atx2 (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgB3ppsJmSRrLTm8MQ--.61708S2;
-	Fri, 18 Dec 2026 10:23:25 +0800 (CST)
-From: Xionggui Chen <evers_chen@163.com>
-To: jason.wessel@windriver.com,
-	danielt@kernel.org,
-	corbet@lwn.net
-Cc: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	dianders@chromium.org,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	linux-serial@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5+e33Y4
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so729200a91.1
+        for <workflows@vger.kernel.org>; Thu, 17 Dec 2026 20:05:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797566741; x=1798171541; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N7cuR910ybtadeZb6AsUp1bzFWbbWjUSHnAX1NkAOrA=;
+        b=i5+e33Y4XQ+NevLaXLjLvqVJWmYKrdgyDAQfpB7xkkFHQ7CaTTqmBgbgrHY9zM0oij
+         oAbe2G36MztR8sJnRVLQuZ703DdICnMihAbMVD9YxrANNv+fuvuxrtZ7pt0nZxjnF6A/
+         YUb5tWFL8iKUZfBr83XBSBgu1QUulRLCMXmJX8snio0+uaDF4zvd6EzTQLeFJJUw2L7w
+         qmod0v5/mUgRiu1hU4ftYeHFekeon7MGaOcL8HElGKo4H1g6bCVh4ZK3Yd2o3d1z8w1Q
+         N3jisHFeV5Cj/H/MDgNKzWXFDrQ5Nl2JqXXsm9Ba4ZZYfL+1od7BxFbd9gF5PpW0q8P6
+         51Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797566741; x=1798171541;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N7cuR910ybtadeZb6AsUp1bzFWbbWjUSHnAX1NkAOrA=;
+        b=Cl5K8lAbsAOufafbgl+VpwkX35ZIRMaxrUb1HZGfbrO5y5AxW08g8kS5zT6UoSXLDS
+         9wHndJZ7103IrPzsdXzzy7G4sVKpl8M39bqtnQaZG7mLsigxjLTJy4s83RDICOayvi2O
+         yaMGN0ygfxr+ZUGZQ7EN9tBVkAJA5AVXsIDC01ih7IeQK07izLXo52L30L/00KQt+bBR
+         dGRx+ojSKPvxa1YVwaqQUYzAnesNx40kOLD9UzU0z5CS9X1UDzvx8Wtx+srfWiorrOkO
+         657w3nLzNXQKA1kUn/qwBizp9s1LsZftUn2xVvdIY+KgMyZ8jhPiMgX36ECdMjQByCXH
+         GjaA==
+X-Forwarded-Encrypted: i=1; AL+hErGFf0P1UFZ/4wYB7Acbv3udhFBcP02yQ19EGt+RH3UZHDNyxL/IineShR0H3NatRYkkxWvwruy+TYI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGROcTtGpJE+MpbI9ZWhcvNDosd8ItxRDAiyq8Xmeq7Xjfhghe7
+	cZuJXZhwU80cmjg8+1c3ku/p0OPdIV0ULp8wYHkaP9x9Vl7wh3ueFIZai8kK0tZb
+X-Gm-Gg: AZFdTZetl0hivuK62EweAD0+oxF5jQHSYC+u+maGUDO+sGpYNrVxsZbMOGAOgkKSvlT
+	IOEFRUQbYTRlzBYpZtPJdyRFG8D8Hw2EWSI6Y7Y1k7zzaPQ6Hb09XJGpfZyPAttf6OugMlnlpQ6
+	Zcsr7LwIKOaGSYKgsQJMzuIxe/Q7Zr6NODS8Lbh+h+QgYNRSw0VsgnVUjzYoraa72ka0i0LjXpf
+	bCo+jp8cmw+2epUdv8ChmKhUzhqs++Go3ze7u+uHEZJNFufOaLRRfINsEv3k+tiKQ6xaxq3g4Ti
+	AfxSx7PgwMV/9l/4ewy9Dv0IHDsns0XFeNOHcGe8D5nxJtuKuCBlHdOmIcWCHrmdAIARfRWHTj4
+	K8oc95cNo/TQQKJ3VunUSqMzuIH9DCyc/kxX+d6Y9rHm2wdERnIJk3iTMvMB/E04QcAzZlgi2p6
+	5cE+typ6ZezwNI3EayC/6WWIUzn+hliX1a4LufAzZ2JjHLiBa9YCnYVCmAQT0qERIIAl8vDiZ6h
+	efH6yhLhWnoCV2QsXmEzYynEaGlEnBhl0EpB8rg97RmPL+Qd38IB7xVQANRo8S6Jk+aeIvR/3Bq
+	0DCxs8+kxI8oryUsBhS0ce65scz8+d4zKf1t/HwxcB2blUhKW/kElQ84f5JfmK+0Jcnc74Y7pDb
+	/Sr4r1vWzhUr59njaIWE4+lq556zm7rcWzZFrdTBh/cD9Kglk3i2DfDj3BzNo/iR5ZfGHvnZsTX
+	VeO8+HNCmcFO17FWWL
+X-Received: by 2002:a17:90b:270d:b0:3b9:4877:abda with SMTP id 98e67ed59e1d1-3b96f59cde0mr3103173a91.5.1797566740545;
+        Thu, 17 Dec 2026 20:05:40 -0800 (PST)
+Received: from suryxks ([60.243.5.195])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm9790685b3a.22.2026.12.17.20.05.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 20:05:40 -0800 (PST)
+From: Surya K S <suryasuresh9876543@gmail.com>
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Surya K S <suryasuresh9876543@gmail.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Alexander Potapenko <glider@google.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	kasan-dev@googlegroups.com,
 	workflows@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	evers_chen@163.com,
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: [PATCH v2] kgdb: Warn against sharing the console UART with nokgdbroundup
-Date: Fri, 18 Dec 2026 10:23:01 +0800
-Message-ID: <20261218022301.31414-1-evers_chen@163.com>
-In-Reply-To: <20261217073956.16265-1-evers_chen@163.com>
-References: <20261217073956.16265-1-evers_chen@163.com>
+	linux-doc@vger.kernel.org
+Subject: [PATCH] docs: kcov: fix typo in kcov.rst
+Date: Fri, 18 Dec 2026 09:34:04 +0530
+Message-ID: <20261218040430.20125-1-suryasuresh9876543@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -74,52 +104,27 @@ List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgB3ppsJmSRrLTm8MQ--.61708S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1kXr1fAw43WryDGw17Wrg_yoW8WFyUp3
-	9rKry0vFZxZFn8Xwn7JF17WryUJ398GF42gFyDA34xJFZ0qw1Fgw1Sq34Yqr1jqrWxta4a
-	qr15Ar4F9FyqyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pieMNUUUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC6x5RW2skmR5bYwAA3P
 
-From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+Fix typo where remote coverage is misspelled as remove coverage
 
-When debugging CPU roundup problems with nokgdbroundup, other CPUs
-continue to run while kgdboc polls the UART. If kgdboc shares the
-port with the system console, a UART interrupt handler on another
-CPU can consume incoming GDB packets before kgdboc reads them.
-
-On a four-CPU RISC-V QEMU guest with roundup disabled, GDB failed
-to connect in seven of eight boots when the UART interrupt and KGDB
-ran on different CPUs. With roundup enabled, all eight attempts
-succeeded.
-
-Expand the existing warning next to kgdb_do_roundup to mention
-this failure mode.
-
-Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
-Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
+Signed-off-by: Surya K S <suryasuresh9876543@gmail.com>
 ---
-Changes in v2:
-- Move the warning from the kgdboc documentation to the existing
-  nokgdbroundup comment, as suggested by Doug Anderson.
+ Documentation/dev-tools/kcov.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- kernel/debug/debug_core.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/debug/debug_core.c b/kernel/debug/debug_core.c
---- a/kernel/debug/debug_core.c
-+++ b/kernel/debug/debug_core.c
-@@ -132,7 +132,11 @@
-  * all other CPUs) is a problem [this should be extremely rare],
-  * then use the nokgdbroundup option to avoid roundup. In that case
-  * the other CPUs might interfere with your debugging context, so
-- * use this with care:
-+ * use this with care.
-+ *
-+ * With nokgdbroundup, avoid sharing a serial port between kgdboc
-+ * and the system console. Another CPU may handle receive interrupts
-+ * and consume characters intended for kgdboc.
-  */
- static int kgdb_do_roundup = 1;
+diff --git a/Documentation/dev-tools/kcov.rst b/Documentation/dev-tools/kcov.rst
+index 1a739290c..58ff228bf 100644
+--- a/Documentation/dev-tools/kcov.rst
++++ b/Documentation/dev-tools/kcov.rst
+@@ -9,7 +9,7 @@ thus KCOV can capture precise coverage of a single system call.
+ Note that KCOV does not aim to collect as much coverage as possible. It aims
+ to collect more or less stable coverage that is a function of syscall inputs.
+ To achieve this goal, it does not collect coverage in soft/hard interrupts
+-(unless remove coverage collection is enabled, see below) and from some
++(unless remote coverage collection is enabled, see below) and from some
+ inherently non-deterministic parts of the kernel (e.g. scheduler, locking).
  
+ Besides collecting code coverage, KCOV can also collect comparison operands.
+-- 
+2.53.0
 
