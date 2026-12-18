@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605607;
-	b=zxu1nd910qowhqVu3/HKLoyNHQtLPe+NBxTTcoCGa/1fRZoCTX4mzauvqZ+exsCfm7tc
-	 LBftdGN1vGi3+nvm+ONZPBzRhmHTI0R4+CBtzq3QZrLz+OA8rKwderDnDVVvFrQIeWdLW
-	 ikRoFBObgGo0Ghwkb67Kag4/Z6214pzlFQ0n+S9veNpl7zFqspID4c3/lg3RN3ao6XDig
-	 HRPG2COzlulZscV3XWrIH5NtPcWb+6YYCBlTiBXkW6APWR+mS0LJLVC0fnLWyy1rdNomr
-	 N+rippzxPWU6wJrxov3me3/f9n1KnJYHQAMY66nyEUQK3C21syQcYT+Mgkm/Tm0dAFw==
+	t=1797609496;
+	b=exFYwB+xLTZkdlXNpjWHVqQhf9m5ALxd2TD8eXuR31qozq6GmMlNiisQtyl+lLgt/E9/
+	 3QF6HwmeyRmzkJMA63utKF3A1KpGVH5GTURsGOqV45Yt4/hHsS5PE7/gcahB60fTM4Rrz
+	 XDVU5l0T6nq/prFnkkuS5vQVZf8Cu0XEd3mIQO1KoNKhOrKWhqUzl3ZF3DPwkVKRgUBPI
+	 jBsIfkyBrrvBxdIrwPyvbsRJiZGgM1YjevbPLJQq6HYLbnYIuFpIJxrqUvD+kxnyDlITp
+	 wG3J1HGfJ/mdv5gLN2+PFoiuC0r8j178qGSgvhfYPGP4DwYe6IwjzkPNGbMqTVrhgoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605607;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609496;
+	h=Received:DKIM-Signature:Date:From:To:CC:Subject:User-Agent:
+	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HMdQXR1lhGrImG2KAd6EXgGI6upvE+fvZSYyXJmtILU=;
-	b=xfiEc9A1na2Oyca5d8tKrWb3E/fcUkxSMsuqbqpZE1zooz+HgBb0UApaH5zhORTaurNE
-	 EwkShzhjzndsKrbwwe/nUQrt4QPCS7WzujGas4Eg1WRLIjsksuDdtjivKS/LjPxDlQrBc
-	 SZH5EK99i/qeFWnUtZuC6wg8NKiO+7FsCQDZcDlMIrAWYVMdT1X3MeRfQVJ5gFePzBPWW
-	 9JkN+lQyDp/cckh8CGyvZSniMVXEn6cBFC9Mle9sbGxEKaHt+VhIke4BkWfATR9cb5sgr
-	 lV+NAsvaab4SZULoscpADZTM/qhL9HpM25lCBpTPjglMqbIlyAK1T1+PAU7o9Lq/xjQ==
+	bh=K7TF0Nhfo4x9S+kcVLAn+/M9HZsb4hSrJVXlCXme7Xg=;
+	b=TgrPSP6bui85KwvFCxrdJG8q/77+hoEGuzAT6LVXNcrMNpOKEYuZ4y7q44jvw4TUOaif
+	 Fqlz/IRcfRlLtdefV45E5Zpi+VxI5wvPT2KnF8f15EqNzuJYhF5d3W+jYdCpUnoeTJ+nw
+	 WjiD7Xzk2FPS+cycmOZbkY3QK8hG2dgNbPg8U67RA5IjqfGwxCiYlprP5BE53FVOCpEuc
+	 8TQsbIxUDV+oywW373jRZZaBHK2YoWsrJuzGVLQy9KLDclKKVDyiHioJSoXG9oodyYt+Q
+	 URXQsR4jThDB/XVWMhfd5b3aqJh8LPvzyK8U3sa3Pu9PhSmAunAZvmwRPTjVG92zZaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMjXCcTI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSllWHCG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFA8606A32D;
-	Fri, 18 Dec 2026 14:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88073606A32E;
+	Fri, 18 Dec 2026 15:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMjXCcTI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64DF31F000E4;
-	Fri, 18 Dec 2026 14:53:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSllWHCG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265E31F000DB;
+	Fri, 18 Dec 2026 15:58:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605606;
-	bh=HMdQXR1lhGrImG2KAd6EXgGI6upvE+fvZSYyXJmtILU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FMjXCcTIWT8aGP1/1ee4z49eC80zQsumEpUZPv3kfMZRa5J84Dw+HLThLDU+neXpE
-	 U/gdto/DopRAdUNb3KX1MSGp0WWtLLhkbeKT75UMy+Iwz+5dTNxf4bWKUIHMsi8z5f
-	 7UPZHVO/j1mDugTTYo3feJ9Qqhke+gYi7qBssi6nnYEud4Aaedeapwn7pyaflvf2N/
-	 Y/ao9OOhOvdrWwqA+L+WT2kBXv15TuLN860Idq3W6IwPWt82GQUkMt4i7UsJwLpMKt
-	 gZBkNxtI1S4kqUkDoH/CKjafz2g6oNJNXY/px3XH+K2VdIoHVjdiuOrBLQfrdga5SN
-	 i4WG3GhQnlDfg==
-Date: Fri, 18 Dec 2026 06:53:25 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Daniel Pereira
- <danielmaraboo@gmail.com>, Carlos Bilbao <carlos.bilbao@kernel.org>, Alex
- Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>, Chen-Yu Yeh
- <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Nick Desaulniers <ndesaulniers@google.com>,
- linux-hardening@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Dongliang Mu <dzm91@hust.edu.cn>,
- workflows@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove
- myself
-Message-ID: <20261218065325.7ab9ab02@kernel.org>
-In-Reply-To: <20261217071707.2135364-1-kees@kernel.org>
-References: <20261217071707.2135364-1-kees@kernel.org>
+	s=k20260515; t=1797609496;
+	bh=K7TF0Nhfo4x9S+kcVLAn+/M9HZsb4hSrJVXlCXme7Xg=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References;
+	b=nSllWHCGzjj7OKh5e/tpxzb+zwSjY+jTo4B3YEeSdyRUnmGtWG3gdAtY2apXdpeLu
+	 mWpFZqpFE4+SnedifczVQprN/5YsJpxtpZ7lD7cIIv/p2iRQaAwvHwKNakWsDrp0oC
+	 f4Kx+bvTgEOoNaI/eZtrbl+NzbACRp25vGstMKamAEfYPSdWfwk9xtcqV/Agn5/nof
+	 vxGR8svRsvw2tAJiIVnyNzjneOnwo6EmEzJkURLED2lsQs8VL/cYCMn2pRaWLg6j2q
+	 ywkm+azT8grMzMeIioalCSxGDMeUtCBbvcwLYLMbCzZSqDbR5JEZ6iYfwelzhJTO5W
+	 /ELy7l3x7DQDg==
+Date: Fri, 18 Dec 2026 07:58:16 -0800
+From: Kees Cook <kees@kernel.org>
+To: Thorsten Leemhuis <thorsten@leemhuis.info>
+CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ CVE Assignment Team <cve@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+Subject: Re: [PATCH] docs: cve: Describe how security fixes reach users
+User-Agent: K-9 Mail for Android
+In-Reply-To: <5fa96a09-9004-4de5-894b-06a9e801e363@leemhuis.info>
+References: <20261111014419.i.586-kees@kernel.org> <5fa96a09-9004-4de5-894b-06a9e801e363@leemhuis.info>
+Message-ID: <8245B99C-779F-4C77-844C-DAE7BD258DA6@kernel.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -66,14 +62,31 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026 23:24:46 -0800 Kees Cook wrote:
->    SUSE		Jiri Kosina <jkosina@suse.cz>
->  
-> -  Google	Kees Cook <keescook@google.com>
-> +  Google
->  
+On Wed, Nov 11, 2026 at 07:57:18AM +0100, Thorsten Leemhuis wrote:
+> Not sure myself if I like the result=2E If you do and want to take it, l=
+et
+> me know, then I will polish it a bit more=2E
 
-<peanut gallery> Why not delete Google's entry completely? </>
+Sorry I got distracted; Yeah, I like it, especially the point that
+staying current often gets you the fixes even before their CVEs are
+published=2E Jon has already applied mine, though, so can you send yours
+as a patch on top?
+
+> Wondering if we should mention what "EOL" on kernel=2Eorg means -- and
+> that some CVE fixes are not backported to older series
+
+Yes, please add that, too=2E
+
+Thanks!
+
+-Kees
+
+--=20
+Kees Cook
+
+--=20
+Kees Cook
