@@ -1,64 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682040;
-	b=OGmLIa7RS7GHJtN1G9aJsVfG6OPi9oGf/21PFGjv8KME2CGf3gYZ6Lh0oUEEl4JlaguW
-	 /Z16/42ghtG8OZr9VGSSPyTINgMKnSrwIvTZ3hETX5W1OZmAxAnq5P6SYCGiPmcgjKXGn
-	 9Xkk4BX7RUcyAfA3oow6AGIYLIMq26mir12/INxMhBc74hcA8XYVIX9JAILUripZTbkLR
-	 TepAk6FYMBbVX3F0dxfodpMbpZCqHT8nExl3ZVaH4Ex+PhSfbWZMF0W9f9CdSs/msx5Je
-	 cmkHv53RyS7K4FGXW9lQAf2GXjloF7SWrnYolphxn9r29icWaYJhCHe7ruLnfuck75w==
+	t=1797682324;
+	b=KDx/EkxQaxv497AYtDL64yvEq4ZzxesjRkBqmCkobgy1UW1t1D0Vgsarmt1vl7qCkKeP
+	 dE1uOQGfbf9jCjm83YCAOW6sV0WoH7dyx/4RM3WENtDwQByie/lRReRmcdCtgcXz1CW6k
+	 1rva696JbLvLzJ5lqFiH+dgCrUq9cq/ABJ3IQsINrCTDvUJFoiRsYHiEQyq6UR/vwzrgn
+	 oRw3sZ1l4UR2OWPb3w+rSPJyAUbuec6xFdIw1pjFawhu/inrtS2mjWVRKYVx0O2kiimU3
+	 eaHbkx+3QCdEELjwn9HQDbmSGGWa1qs9MzlxbiNMSo9Q/nI+HnSJ4adRy8f20KsgcwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682040;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=KeQHCRv4mNSX7gKJapoSCCcOuJAbjmXmh3owtI7Od2I=;
-	b=cG+higwDVAYWNqNV1P+FozY2WnJ9Ibuds/E2GgZ8nlpvP4BrrZOXmntffAUPN5O+Rk9N
-	 gjdHSNOJXkk/LPJYf2+f2PizDHxbjxDmFM68RAHSlQWiZuv7DTktNlo4759OzknYqaPIg
-	 LIYruLJA4ksBjxAUHAfmPnzbQoGZumyoITVLvHx1nG425Kee6WpF0KX24YjJH4KrFMf29
-	 3wuhELaPu06o65/lRv4Mn3jxOVpShvny4TJTLevXDM++0gO1IuIZJbBBxT/TRaZEBKQKT
-	 qWVJZCLAfoDmJ9oM776NCosCFEPrp5jA3uzEBSeqVYQ6q2DbH4HFIGWPACHHinf0LPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682324;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5xvxJyQHSw7R+No6iserR3sV0EbHi0j9lBCqiE1pJlI=;
+	b=a0hANK7eC0ethyrnepuhOKv5yI+akgM0aI09I7fgAP3FpPsau2JUnU0uZvKXU9bJlrih
+	 XXdAufniBIsBjrlZHJVc+ZbZU28Jvez5v99L6SttetlPSQ6aQ8f2uZuNwZk9RAgR7b/F+
+	 Itk6otQqAOvOEwmLrKoyqCZyNSkTPsr9DkJWty1oQQe0QlPe+k2zhK10h2fpbFUJ49xkK
+	 hL3MCDuZw3aw2H+nrI2tCpFWMrthBUekObuNCrAxXWqy5cWJzyYYsSZ+7BGpit0AOAqJn
+	 8ky2NBgotFBAMFIBL0sKG4cOPYWVx95wP0K3XF/c53c2WERzyUuq78A1SS3G8PT3LXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqrv2xC1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nswft/IN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9D7606A684;
-	Sat, 19 Dec 2026 12:07:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CFC606A32F;
+	Sat, 19 Dec 2026 12:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqrv2xC1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765321F000DB;
-	Sat, 19 Dec 2026 12:07:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797682040;
-	bh=KeQHCRv4mNSX7gKJapoSCCcOuJAbjmXmh3owtI7Od2I=;
-	h=From:To:Cc:Subject:Date;
-	b=aqrv2xC1mIvyiaowMdK+r/CWtGrlOX8eQCD2G2iFoiS/o2IqOx4G2GzY8isGeLixE
-	 RbH1ISzk5040ByuzmztxqK16c1Ern42G19dujTuUDDpLACGHkQ/yO2SjfvJJS/b6X8
-	 nWJVdwFOkyTXo7FNU164QFAqo5j4LWeqYMneVQtDnCPnVnmqUfIeMrCQUL1fzqGkZ5
-	 0KfQ5FqVMOOrJ2uWrrmTDcFCM/1K2jm89mZOgxxNifQAsXcgkb9ndLgaDBIUrYemdb
-	 teCIRXVh0RveKeltPNg9moNRzYJzUWDsRH7OynL23YBDQ9HpXzfthYCYKF0sugD947
-	 LJZuyRLezk/vQ==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xetDZ-0000000EP3O-2C7j;
-	Sat, 19 Dec 2026 13:07:17 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>,
-	security@kernel.org
-Cc: Willy Tarreau <w@1wt.eu>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nswft/IN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F071F000D9;
+	Sat, 19 Dec 2026 12:12:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797682324;
+	bh=5xvxJyQHSw7R+No6iserR3sV0EbHi0j9lBCqiE1pJlI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nswft/IN128zTTArZFlreg5w4TGIoCsol7tMmkKuEZF47DqJYa9j6hPcnhGpeZcy9
+	 hRTTQ0zk6pmbe4mtmAnDC69V9S8Flj4lmtzvc3hn340b1nhbv5/1m1NpnsERpAjFuc
+	 FZ0KbqiPlRgnciMGTb+Z2nh1yYMeLQTuJbFmELoI=
+Date: Sat, 19 Dec 2026 13:11:48 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, security@kernel.org,
+	Willy Tarreau <w@1wt.eu>, Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Geert Uytterhoeven <geert@linux-m68k.org>,
-	workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH v2 0/2] docs: security-bugs: add key points section
-Date: Sat, 19 Dec 2026 13:06:20 +0100
-Message-ID: <20261219120622.3432828-1-johan@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	workflows@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] docs: security-bugs: add key points section
+Message-ID: <2026121938-oval-estimator-6f66@gregkh>
+References: <20261219120622.3432828-1-johan@kernel.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -68,30 +57,25 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219120622.3432828-1-johan@kernel.org>
 
-Add an introductory key points (tl;dr) section to highlight some
-important but commonly overlooked instructions when reporting
-potential security issues.
+On Sat, Dec 19, 2026 at 01:06:20PM +0100, Johan Hovold wrote:
+> Add an introductory key points (tl;dr) section to highlight some
+> important but commonly overlooked instructions when reporting
+> potential security issues.
+> 
+> Johan
+> 
+> 
+> Changes in v2:
+>  - clarify that findings should always be verified against mainline
+>    (new)
+>  - clarify what "mainline" is in parentheses
+>  - use "git-am format" instead of "properly formatted" (patches)
+>  - use "when sending" instead of "with" (LLM-assisted reports)
 
-Johan
+Thanks for doing this:
 
-
-Changes in v2:
- - clarify that findings should always be verified against mainline
-   (new)
- - clarify what "mainline" is in parentheses
- - use "git-am format" instead of "properly formatted" (patches)
- - use "when sending" instead of "with" (LLM-assisted reports)
- 
-
-Johan Hovold (2):
-  docs: security-bugs: always verify against mainline
-  docs: security-bugs: add key points section
-
- Documentation/process/security-bugs.rst | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
-
--- 
-2.56.1
-
+Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
