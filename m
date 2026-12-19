@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797682040;
-	b=00N2vYpKPaKT2QylIblodGYnW/9TdBX5TRpMdHapghNLuoQ2s9SkNRcHjp4DXeH67svG
-	 ReBn3n54VlhpkOI0LivheBnbz5p/+Vpzebdd5FDRQQLGvMoETAmNDBms2cjB6Scn+nskd
-	 5C69l9NXHdAGPDwEOiuxsW7np72mHX9l36xzVnxIiY8VjwBnWOEsyeA/XQESdFwK4Imnn
-	 FocBcUdrNMW+eoICmbyoNTi+4gzjmG5jF6CnwFIqC6gblquY6lG4Cb3DplkwsHsriSzA+
-	 JFNh15oD2iBtQW7y4NxO8B/Dj5Tz6mgmMzcaasjRuH5JIzv/UXabZ2wRS8ldb4mUAkA==
+	b=ChrUw74URmv075o7zVHaYRuIOm2deafkl/Nm8NWVNB0vprswnDtW/Z4eGj1SsSeStZvd
+	 s6N3UbcIt345RxLsSZaqWiDDVupJvolPzwsJWELz9V39edEpFxfSeBLDOH78c1NLdk7aw
+	 uTJMS8J5/oGSiBVRjL6RQFJafAsEuxjjzd6eu7Z+ZQ4W3hRbKbQ6THczCwTvIGBalI3Ip
+	 Lt2sbFqEV4/ZmQ8baBWSE32Uexs7RokqF4RjjmIVsEhcIqbsT7z1qEbIuFiqUKb7m/Jez
+	 UD5Jvye31yWliqFJh1wAdPbqRR/KX7CLYDuQHFWBcH9YJqxPNv0ZQT37d19UeMV9EZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797682040;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bVOiVxu1bqShgLWW/HT2m22yS2CbMEReQIovD07zMic=;
-	b=XVVdZ97p7iC9ansWzQea0aF5d7cbU6nUIOS3e9wtKqHYxYZX0lBj4ATO/Qhzt4SyzyH3
-	 BNGUE3oKhjNNPfF7JTMvKv9iMq4VvR7+InTme4SbD+tu9OA6pcFOCPkoPQUbpy1ItbhjJ
-	 qPNz7IYVipAMbHaSdru+Ztz3XGuCqGiYfM12E9Xv7zh/IVRgBgSROhg90KOo+W09nQkwx
-	 nUiEg1Axj6RDzVUnNGvXDRB+XcWS8ACMmUvSiz7j/ebuOVCIg3VX+7zQE/4sQp8uyRL51
-	 mVw/N7tDD0lVm9FIev6NSYbY9ab4gJbG6f/rOFSQDUKufA8q80IbtXcnAw3IY5m5T9Q==
+	bh=atPNjDBGaorAVdili53MbR331pzP4ukEXhbKGAkaeFA=;
+	b=dmhhskYK6G/ca9Z54RkG421KYQ9EPAzriLQhCakQ5km62rC9DInF0+xVcbvqqlVCWKOC
+	 mlOaWDetpKjFSi0lBlIIX+s4pmRHy1pAs9Z8iBxTL5OkredLhh7XkFwIPlVefgveQpW+5
+	 N0YjC1gcshlFoQYO3Yn1YB8q3OrdJVSH9XR8MF02ptRZ/MdhJKRLrcMx0Jljm00/3K5IL
+	 tbsnENvlJo1gPjMw6jY20fxw/qH6L+NfodnLFm0HJXadyb72dTAz1AUq2iaNJRrdLRjxj
+	 ODImAQLh7jFf5/sikM0Bx4ri2fVPCmTsFjg2ZXbUQWEgfnfz10HISLfSM1vbctuGgSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP3i1HPi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQYKe25U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDE2606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926EE606A332;
 	Sat, 19 Dec 2026 12:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP3i1HPi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685C31F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQYKe25U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D68C1F000DA;
 	Sat, 19 Dec 2026 12:07:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797682040;
-	bh=bVOiVxu1bqShgLWW/HT2m22yS2CbMEReQIovD07zMic=;
+	bh=atPNjDBGaorAVdili53MbR331pzP4ukEXhbKGAkaeFA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lP3i1HPi1j7nFxtQGcb+w9/yqW+sXpybvP34Thz4N1uEs9oZsahglWy2IXheOjzcf
-	 cmDfolA4pkvvfh4ePTLl7PyX6Yd0co/QSc1hv/ka+SNkaKNTpPw2yK+X/8+THcU0mM
-	 bHo1WGaGG3OAHvkhP7/fbmogPQy9so7HIenorHHd6INhWLf43P0EfrkVyWp59ZiR9B
-	 J4/0nkHYjqKnagV0MbYyJp1s8EWrURpxpGEnqhWO0jTeKMWg6y7Yj/FBFYTon6EU60
-	 /zK4w4Iv2ohdAsMjVdUzHsAiz8kF1hrOhenNHF1tIjNoBloB1PWHWVV4cZ3bJcfKpT
-	 /EhqUZX0RIK+A==
+	b=lQYKe25U4aEd0zgpMYUPPbrkH33GUO98jxUfDsanxlaqhmTCGmtgFITaq9rxQNw1e
+	 fQ0uch6lCFl9loOmd6/27i2HQzZa0pcmS8TiXPo2qQnRb+pLXbSipVsi0DgJ3YxCKJ
+	 NVuCYEOp8TzLQW2qoh0HXCWmw4xEdeuRTpuCRdvBjOC5cFD15PPFBymYvqheTo0b5o
+	 1gqkctSL8BTk9RGoiKEwMWyZWus3kM+YMoCi1s5yshunzAahiVH2FPMDDx7+g2nUxP
+	 nk55M5JUQ7X3X0178tSgZtz+oynFAIWt7R1bZa6EeXLZARQtDUPF2GAk9MbWtVR/HJ
+	 XUXxAQIOv5J8Q==
 Received: from johan by xi.lan with local (Exim 4.100.2)
 	(envelope-from <johan@kernel.org>)
-	id 1xetDZ-0000000EP3S-2KW5;
+	id 1xetDZ-0000000EP3Q-2HY9;
 	Sat, 19 Dec 2026 13:07:17 +0100
 From: Johan Hovold <johan@kernel.org>
 To: Jonathan Corbet <corbet@lwn.net>,
@@ -56,9 +56,9 @@ Cc: Willy Tarreau <w@1wt.eu>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Johan Hovold <johan@kernel.org>
-Subject: [PATCH v2 2/2] docs: security-bugs: add key points section
-Date: Sat, 19 Dec 2026 13:06:22 +0100
-Message-ID: <20261219120622.3432828-3-johan@kernel.org>
+Subject: [PATCH v2 1/2] docs: security-bugs: always verify against mainline
+Date: Sat, 19 Dec 2026 13:06:21 +0100
+Message-ID: <20261219120622.3432828-2-johan@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219120622.3432828-1-johan@kernel.org>
 References: <20261219120622.3432828-1-johan@kernel.org>
@@ -73,38 +73,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an introductory key points (tl;dr) section to highlight some
-important but commonly overlooked instructions when reporting potential
-security issues.
+Potential findings should always be verified against current mainline to
+avoid reporting issues that have already been fixed.
 
-Acked-by: Willy Tarreau <w@1wt.eu>
+Security fixes should be sent on to Linus fairly quickly once merged,
+but a diligent reporter could also check maintainer fixes trees (e.g.
+net or tip/urgent) before posting.
+
 Signed-off-by: Johan Hovold <johan@kernel.org>
 ---
- Documentation/process/security-bugs.rst | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ Documentation/process/security-bugs.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/Documentation/process/security-bugs.rst b/Documentation/process/security-bugs.rst
-index 549bf2c0e2ff..58970fee2dd6 100644
+index bbdf39d4bd3b..549bf2c0e2ff 100644
 --- a/Documentation/process/security-bugs.rst
 +++ b/Documentation/process/security-bugs.rst
-@@ -8,6 +8,17 @@ like to know when a security bug is found so that it can be fixed and
- disclosed as quickly as possible. If you are a maintainer and received
- a report, there is a section dedicated to you below.
+@@ -76,9 +76,9 @@ information is helpful.  The following information are absolutely necessary in
+     kernel.org (such as distro kernels) are meaningless to maintainers and
+     will not be processed.  A significant part of reports are for bugs that
+     have already been fixed, so it is extremely important that vulnerabilities
+-    are verified on recent versions (development tree or latest stable
+-    version), at least by verifying that the code has not changed since the
+-    version where it was detected.
++    are verified against current mainline (or even maintainer fixes trees like
++    net or tip/urgent), at least by verifying that the code has not changed
++    since the version where it was detected.
  
-+Key points (tl;dr)
-+------------------
-+* Always verify findings against Documentation/process/threat-model.rst
-+* Always verify findings against mainline (i.e. Linus's tree on kernel.org)
-+* Always include a patch (in git-am format) when sending LLM-assisted reports
-+* Always send reports in plain text
-+* Always CC maintainers
-+* Never send exploit information to a public list
-+* Never CC the security team when sending messages to a public list
-+* Make sure to read the rest of this document
-+
- What qualifies as a security bug
- --------------------------------
- 
+   * **description of the problem**: a detailed description of the problem, with
+     traces showing its manifestation, and why you consider that the observed
 -- 
 2.56.1
 
