@@ -1,55 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797666298;
-	b=LtTtPQ3SxZ8hiBnHIUw3GkK6NezK5oyH5vLOO17Kvhrwh2oce7JcUl/4ucjC+iNRqq4K
-	 5Tt16T0bFhUFZHSQeqLlMXsfRLKaFWO8HF0uvYjs0WEGGe/8imGVfZ7YjaPZBnTHpB/el
-	 jmYhzm5VBGiGGklug3atEs7/bYLwR/00YrNqg2aSJFg1rezVUf7w9y9w4lMwzNTHyddGk
-	 aQ5r0YncFYE1e5/u+1jeudZLwliRfZ71n7amm7eHNVWIC0wBNSWD9xOumnsx8rU7aiYrG
-	 1xzyxKRC/5DnYXu0GpWYyCGFrPsAvoYZauBtHfttZ8SKPGYQGy+L6zdYHtfCiPvSkow==
+	t=1797682040;
+	b=00N2vYpKPaKT2QylIblodGYnW/9TdBX5TRpMdHapghNLuoQ2s9SkNRcHjp4DXeH67svG
+	 ReBn3n54VlhpkOI0LivheBnbz5p/+Vpzebdd5FDRQQLGvMoETAmNDBms2cjB6Scn+nskd
+	 5C69l9NXHdAGPDwEOiuxsW7np72mHX9l36xzVnxIiY8VjwBnWOEsyeA/XQESdFwK4Imnn
+	 FocBcUdrNMW+eoICmbyoNTi+4gzjmG5jF6CnwFIqC6gblquY6lG4Cb3DplkwsHsriSzA+
+	 JFNh15oD2iBtQW7y4NxO8B/Dj5Tz6mgmMzcaasjRuH5JIzv/UXabZ2wRS8ldb4mUAkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666298;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KPwYr0fmd7ohwRaLar2CAUeKlZiV15Y3SAuSXknB4Do=;
-	b=z1Q96/cXgmtXVCAjyKuPnU6ZeuZBnkI2F2PM6aIZg2qNDa5ZwKYx2heByDjRcAEYnI0I
-	 VUx4EmEx5WqRLFxJu4Ji7tExOuJroZdHLbWJs4kjfR6KFF1hqrMZ77NiTdO2C54WMMuTK
-	 xerGr+8mA6pSPb8r/KlTAjlYcW4nO8/gYel2yrdJB8ecSuo/515AJnRUzk6qE0BL/S/wB
-	 LyZytGP1zmYwbuFh1GReBdtAhXXkorgQ4YdjBxwDYchraaZoqk6oFnamc6bcHDisnYUUj
-	 EFvTP8iiTf8rJWXPS0eCdA5UwOqLEhd4fQA2zmEFQ9mJ54L69g2VbLsbSI1Q5lhFSZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682040;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bVOiVxu1bqShgLWW/HT2m22yS2CbMEReQIovD07zMic=;
+	b=XVVdZ97p7iC9ansWzQea0aF5d7cbU6nUIOS3e9wtKqHYxYZX0lBj4ATO/Qhzt4SyzyH3
+	 BNGUE3oKhjNNPfF7JTMvKv9iMq4VvR7+InTme4SbD+tu9OA6pcFOCPkoPQUbpy1ItbhjJ
+	 qPNz7IYVipAMbHaSdru+Ztz3XGuCqGiYfM12E9Xv7zh/IVRgBgSROhg90KOo+W09nQkwx
+	 nUiEg1Axj6RDzVUnNGvXDRB+XcWS8ACMmUvSiz7j/ebuOVCIg3VX+7zQE/4sQp8uyRL51
+	 mVw/N7tDD0lVm9FIev6NSYbY9ab4gJbG6f/rOFSQDUKufA8q80IbtXcnAw3IY5m5T9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbZnHoeo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP3i1HPi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0E8606A331;
-	Sat, 19 Dec 2026 07:44:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDE2606A32F;
+	Sat, 19 Dec 2026 12:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbZnHoeo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5D61F000D9;
-	Sat, 19 Dec 2026 07:44:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797666298;
-	bh=KPwYr0fmd7ohwRaLar2CAUeKlZiV15Y3SAuSXknB4Do=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=rbZnHoeoNqRkF3DHhlQRT5wbWmi7R1aMYDia1E5FXXr01wl7wVzZKQWxbsBrkOivK
-	 pdXn4UQBMKSzVccXNG58gRxtX29CuDI82779cE8LLB9rZ5J3BzcXxWrmEbKkRN7eGG
-	 BfyMEK03/C3NxGKML91HGnnoUgb6w7tr1taGDQog=
-Date: Sat, 19 Dec 2026 08:20:55 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Willy Tarreau <w@1wt.eu>, Security Officers <security@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lP3i1HPi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685C31F000D9;
+	Sat, 19 Dec 2026 12:07:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797682040;
+	bh=bVOiVxu1bqShgLWW/HT2m22yS2CbMEReQIovD07zMic=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lP3i1HPi1j7nFxtQGcb+w9/yqW+sXpybvP34Thz4N1uEs9oZsahglWy2IXheOjzcf
+	 cmDfolA4pkvvfh4ePTLl7PyX6Yd0co/QSc1hv/ka+SNkaKNTpPw2yK+X/8+THcU0mM
+	 bHo1WGaGG3OAHvkhP7/fbmogPQy9so7HIenorHHd6INhWLf43P0EfrkVyWp59ZiR9B
+	 J4/0nkHYjqKnagV0MbYyJp1s8EWrURpxpGEnqhWO0jTeKMWg6y7Yj/FBFYTon6EU60
+	 /zK4w4Iv2ohdAsMjVdUzHsAiz8kF1hrOhenNHF1tIjNoBloB1PWHWVV4cZ3bJcfKpT
+	 /EhqUZX0RIK+A==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xetDZ-0000000EP3S-2KW5;
+	Sat, 19 Dec 2026 13:07:17 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Jonathan Corbet <corbet@lwn.net>,
+	security@kernel.org
+Cc: Willy Tarreau <w@1wt.eu>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-Message-ID: <2026121946-boondocks-snowstorm-531f@gregkh>
-References: <20261217135322.3660927-1-kees@kernel.org>
+	Randy Dunlap <rdunlap@infradead.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH v2 2/2] docs: security-bugs: add key points section
+Date: Sat, 19 Dec 2026 13:06:22 +0100
+Message-ID: <20261219120622.3432828-3-johan@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219120622.3432828-1-johan@kernel.org>
+References: <20261219120622.3432828-1-johan@kernel.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -59,60 +71,40 @@ List-Unsubscribe: <mailto:workflows+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217135322.3660927-1-kees@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 09:33:07AM -0800, Kees Cook wrote:
-> The paragraph on AI-found bugs, which is the first thing an AI reporter
-> reads, says to treat the bug as public but doesn't ask for a fix. That
-> only comes much later, under "Propose a Fix", which also reads as
-> optional ("if a fix is proposed"), while coding-assistants.rst says that
-> writing the fix is not optional.
-> 
-> Ask for a tested fix in that first paragraph, rename the later point to
-> "Send a Fix" and say there that a fix is required, and rename its
-> section to include "and fix". And "resorted to" is weird; just say
-> "used".
-> 
-> The next paragraph still asks everybody who is unsure to report
-> privately. Ask that only of those who didn't use AI.
-> 
-> I found the line-wrapping hard to read the diff, so here's a trimmed
-> version of "git diff --word-diff":
-> 
->   If you [-resorted to-]{+used+} AI assistance to identify a bug, you
->   must treat it as public{+, and send a tested fix for it+}. While you
->   may have valid reasons to believe it is not{+ public+}, [...]
->   needless embargo. {+A tool able to find a bug is almost always able
->   to fix it (see "Send a Fix" below), and the fix is posted publicly
->   like any other fix (see "Sending a fix").+} This applies [...]
-> 
->   If you {+did not use AI to find the issue and+} are unsure whether
->   [-an issue-]{+it+} qualifies, err on the side of reporting privately:
->   [...] Reporting ordinary {+or AI-discovered+} bugs to the security
->   list, however, [...]
-> 
->   Responsible use of AI to find {+and fix+} bugs
-> 
->   [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
->   [-propose-]{+write+} a fix and test it before reporting the
->   problem{+: a fix is required, as the procedure in
->   Documentation/process/coding-assistants.rst describes+}. [...] the
->   issue is likely not a security bug{+, but still worth fixing+}.
->   [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
->   [...]
-> 
-> Built with "make SPHINXDIRS=process htmldocs" (Sphinx 9.1.0); the
-> changed text adds no warnings.
-> 
-> Reviewed-by: Willy Tarreau <w@1wt.eu>
-> Signed-off-by: Kees Cook <kees@kernel.org>
-> ---
-> v2:
-> - Only ask those who didn't use AI to report privately when unsure (James
->   Bottomley)
-> v1: https://lore.kernel.org/all/20261217050604.i.756-kees@kernel.org/
-> 
+Add an introductory key points (tl;dr) section to highlight some
+important but commonly overlooked instructions when reporting potential
+security issues.
 
-Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Acked-by: Willy Tarreau <w@1wt.eu>
+Signed-off-by: Johan Hovold <johan@kernel.org>
+---
+ Documentation/process/security-bugs.rst | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/Documentation/process/security-bugs.rst b/Documentation/process/security-bugs.rst
+index 549bf2c0e2ff..58970fee2dd6 100644
+--- a/Documentation/process/security-bugs.rst
++++ b/Documentation/process/security-bugs.rst
+@@ -8,6 +8,17 @@ like to know when a security bug is found so that it can be fixed and
+ disclosed as quickly as possible. If you are a maintainer and received
+ a report, there is a section dedicated to you below.
+ 
++Key points (tl;dr)
++------------------
++* Always verify findings against Documentation/process/threat-model.rst
++* Always verify findings against mainline (i.e. Linus's tree on kernel.org)
++* Always include a patch (in git-am format) when sending LLM-assisted reports
++* Always send reports in plain text
++* Always CC maintainers
++* Never send exploit information to a public list
++* Never CC the security team when sending messages to a public list
++* Make sure to read the rest of this document
++
+ What qualifies as a security bug
+ --------------------------------
+ 
+-- 
+2.56.1
+
