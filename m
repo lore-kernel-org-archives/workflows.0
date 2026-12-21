@@ -1,68 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847830;
-	b=VQ8ztOPKk6xiMJX69l3UoT05wH43zKUg4PMCsRjs4fvuMXKboNTnYocZKmDN+S0JBvjS
-	 ygv2cl1Ce9FN7aMNFQxVwJ8KxojtH1oo6Id5zQdPoLCJWbcqPSr8rUZS/UW8dRG2VxBPP
-	 C5kok/Zs4BnRMZsYCCqweQxl0PkjH66hDokIlEXUwOTQ84jnnH5L+PAL4jI5XbFcaepUL
-	 aK1Yl8uND1cTlOpHJi/ylD6bAwO3sYLIiK6fzemnf9RQparLlZB2idThsPS5gm4C2HNVk
-	 TXaLuCeD5Z2vajNzbnIL1LZTFOAO6gJkiUEuZDDkIOrKMxlURZUNx/EGsF3Lp7Jl0nA==
+	t=1797869801;
+	b=Bo5q/3DV0wENd6mBnxsIQqO0/UIJ0pSBGTcHMd1MkoDE54z7l5TIdipuwuhOSi9/WM7U
+	 YsU2hLcXshYkoY7VPKW0wAQqQSB5mvOL3bQOOXMLFGTSHYa6YAXjliQ+f5RYwdBdtEWXr
+	 8ZuEyd/QVtLX6dMZMQAg8OjRyd9KLJa0preasdSnRUP91ChMPYWwKlXf26NFEe+KGaO00
+	 vtI21R0XP8YxY18VAkAVuF1CTWFr0rYkDmPIZF5Tg2beEkbpaqszd1tZpcvS6N7GSGuZA
+	 KUrYzVWMo01d0WYTABAn6Uy2keIlB/6Sb2jQV8t72y3aWc3QlVdtm1N8yXel7+uCGew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847830;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7SxrenVhd7rHHQ6B4Y3YEcL3oSPl/D7u2PmJcSYystA=;
-	b=umt2KoE0ou4iY/r/mTV8Xx+jewJhItF3gdvSMBQBbK33BwkK57rAzwXTEh2Dciohv5n6
-	 QiN9OhnWTqWSu7i8aij0PP25za4gXgLsHrUSvl30BJjfRgRhYMfckX9Sbldu1DHfAyVYh
-	 HwlgsddkSPbng+G8TL45RAghiyQLc1JnbcBSDRVDrwRCCHQ58qRsZXb4xeEfXMswBwtPi
-	 ptYr8n0lFO+1HwJ3Yz77SA+T7wEZ81r+FRFYTHXNWL311hBTxCGKgPhsuMADeKTFSj8YB
-	 MbPNQKFvIyRMcAJa+SOnFxXUxCMeBAGa/ot12If1MLAZ+wDoYpM6rUWtT1jf/j+PhCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869801;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=AGMf4M8TBZuWoakMEszJ5lbrC4PzvTAzI0ylKK3mTzM=;
+	b=oEWtJ7POR6HfOYe0XKdzaphPlP6/wh00ZGGd/g6D71WAuryX9r9KP/rQQDpnluvItRsx
+	 QfZLOqyfTnVqr0+Qpbb8nHGDaDXAlV1ePCI0EYeD5oBqKdJxE/x1pGjiDsOMEZBdgb5qL
+	 Z3q8Sv6+nc/59lNmKbt6i/5X11134hp6HP4r3j2Irjy6sk2TdJrqu+78crYYg+kUuB4Q/
+	 4agGv0b31q6dJhmYajNVL6SibkVqDcFOefDIGW7UEZnxPoN5K40fcbmJVNu8gSBpjeQlF
+	 SZwVLMARl0OEnvLyyaMYqtU9aGkvX60zQubXRFBvkCx6vQASifUtwcjgF42H8plk8eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMvo4rFG;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLiq4Ti+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D089606A33B;
-	Mon, 21 Dec 2026 10:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D089606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B4C606A31A;
+	Mon, 21 Dec 2026 16:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hMvo4rFG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7S
-	xrenVhd7rHHQ6B4Y3YEcL3oSPl/D7u2PmJcSYystA=; b=hMvo4rFGA213coy1lV
-	Cc7zs1G728ECWQvM4J6nyPDq2BUgzlupMxNxsBIYf+6zAx5B5C7mblcBYBB7AEZH
-	/A4tXlDrFzhc5IdfHdwOf1mYmDmQ0BQjo/EDtCqsBGG1QM9ve1+KEX07v9hj9sv9
-	bpIsPuUms2EkZiSzhJpFQIBy4=
-Received: from atx2 (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wAX9xLJ+ihrtmIKQQ--.29301S2;
-	Mon, 21 Dec 2026 18:09:24 +0800 (CST)
-From: Xionggui Chen <evers_chen@163.com>
-To: jason.wessel@windriver.com,
-	danielt@kernel.org,
-	corbet@lwn.net
-Cc: daniel@riscstar.com,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	dianders@chromium.org,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	linux-serial@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLiq4Ti+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6E61F000DA;
+	Mon, 21 Dec 2026 16:16:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869801;
+	bh=AGMf4M8TBZuWoakMEszJ5lbrC4PzvTAzI0ylKK3mTzM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nLiq4Ti+rXFrb1svA1Q1WQn2m9JUa52ueKGUioLgrpLtUgJfyD8OPCKYiP2SBEnN7
+	 1wWTLsQI5ZtRdoE/ftnRNj+OTpiq8V1mq4s7L3Ca5F2BR1oz5orV9z6XVnG4RlYnSN
+	 Uuv7sbI9dFSnU+fRfLXJxZhiskXqm/36SehE5M858ZkVN5ABrSWs0jEIQWrOkEPFLh
+	 SJ+5hAv7n6td8xI0p9yL8/NsY94eapDPdLsoIXO0VqUPO8W3+zu0qYP4C5dhFzhd5k
+	 veikB0Aq4kAYB4LmCYw7kTgN46JtgtNxE3tN1AJfxh841ZlFVOCqZnxPg6rt6kyVYX
+	 dLtukvWlHpOeQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	workflows@vger.kernel.org,
+	ksummit@lists.linux.dev,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	evers_chen@163.com,
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: [PATCH v3] kgdb: Warn against sharing the console UART with nokgdbroundup
-Date: Mon, 21 Dec 2026 18:09:13 +0800
-Message-ID: <20261221100913.10712-1-evers_chen@163.com>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Konstantin Ryabitsev <konstantin@linuxfoundation.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Dan Carpenter <error27@gmail.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Julia Lawall <julia.lawall@inria.fr>,
+	SJ Park <sj@kernel.org>,
+	Bradley Morgan <brads@mainlining.org>
+Subject: Re: [GIT PULL] Agent skills for v7.5
+Date: Mon, 21 Dec 2026 11:16:36 -0500
+Message-ID: <20261221161636.412642-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220144952.7355ed03@kernel.org>
+References: <20261211042531.621264-1-sashal@kernel.org> <20261220144952.7355ed03@kernel.org>
 X-Mailing-List: workflows@vger.kernel.org
 List-Id: <workflows.vger.kernel.org>
 List-Post: <mailto:workflows@vger.kernel.org>
@@ -73,56 +88,35 @@ List-Owner: <mailto:workflows+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAX9xLJ+ihrtmIKQQ--.29301S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DKr13Ar15Kr1DXw1xAFb_yoW8Aw15p3
-	4DKr109FZ2qF98J34vy3W7WryUt34kKF47Kry8Z34fJan0gw1Fgw4Sq34YqF1UWrWxta4Y
-	qrs0yF4F9FyjyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pidWrAUUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7BXY4mso+tVMlAAA33
 
-From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+On Sun, Dec 20, 2026 at 02:49:52PM -0800, Jakub Kicinski wrote:
+>Is there any guidance on what should end up in the "skill" files
+>and what is the sensitivity to different models here?
 
-With nokgdbroundup, other CPUs continue to run and may interfere
-with the debugger. In particular, sharing a serial port between
-kgdboc and the system console can make debugger communication
-unreliable.
+Let's try and follow the spec at https://agentskills.io/specification. I've
+been trying to make these pointers to our existing docs, and I'd prefer to
+stay away from per-model things.
 
-On a four-CPU RISC-V QEMU guest with roundup disabled, GDB failed
-to connect in seven of eight boots when the UART interrupt and KGDB
-ran on different CPUs. With roundup enabled, all eight attempts
-succeeded.
+>The first two things you're adding (fixes and stable) most models
+>get right (or should I say on a quick read on what you're adding
+>I don't think it will make much difference in cases they get wrong).
 
-Extend the existing warning to highlight this limitation.
+I've actually been surprised at how terrible Fable 5.2 is at stable tagging
+just this week.
 
-Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
-Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
----
-Changes in v3:
-- Integrate the serial port warning into the existing paragraph
-  and omit the specific failure mechanism, as suggested by
-  Daniel Thompson.
+>For code review (sashiko, review prompts) we seem to periodically
+>revisit the topic of models getting better and the written down
+>instructions becoming noise / waste of input tokens.
 
-Changes in v2:
-- Move the warning from the kgdboc documentation to the existing
-  nokgdbroundup comment, as suggested by Doug Anderson.
+Yup, I think this will keep evolving quickly.
 
- kernel/debug/debug_core.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+>Is it reasonable to have some benchmarks to check which content
+>matters and whether it still matters as training ingests
+>all our rants?
 
-diff --git a/kernel/debug/debug_core.c b/kernel/debug/debug_core.c
---- a/kernel/debug/debug_core.c
-+++ b/kernel/debug/debug_core.c
-@@ -131,8 +131,10 @@
-  * If you are debugging a problem where roundup (the collection of
-  * all other CPUs) is a problem [this should be extremely rare],
-  * then use the nokgdbroundup option to avoid roundup. In that case
-- * the other CPUs might interfere with your debugging context, so
-- * use this with care:
-+ * the other CPUs might interfere with your debugging context.
-+ * In particular, sharing a serial port between kgdboc and the
-+ * system console will almost certainly be unreliable or broken.
-+ * Use this with care:
-  */
- static int kgdb_do_roundup = 1;
- 
+I was thinking about setting up some sort of a benchmark for kernel work,
+similar to SWE-bench. I'm curious what other folks are thinking about it.
 
+--
+Thanks,
+Sasha
